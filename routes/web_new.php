@@ -514,6 +514,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('balance-sheet',        [Report2Controller::class, 'balanceSheet'])->name('reports.balance-sheet');
         Route::post('balance-sheet/data',   [Report2Controller::class, 'getBalanceSheetData'])->name('reports.balance-sheet.data');
+        Route::get('balance-sheet/pdf',    [Report2Controller::class, 'balanceSheetPdf'])->name('reports.balance-sheet.pdf');
 
         Route::get('pnl-drilldown/group/{group}',  [Report2Controller::class, 'group'])
             ->name('reports.pnl.group');

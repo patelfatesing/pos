@@ -23,7 +23,7 @@
 
         table.pnl th,
         table.pnl td {
-            padding: 6px 8px;
+            padding: 0px 8px;
             border-bottom: 1px solid #eee;
         }
 
