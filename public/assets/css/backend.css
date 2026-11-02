@@ -20213,7 +20213,6 @@ i { vertical-align: middle; }
 .title-table { font-size: 14px; font-weight: bold; margin: 0; min-width: 30%; }
 .card-header h4 { font-size: 20px; line-height: 24px; }
 .accounting-ledgers-page .add-list.btn { padding: 4px 8px; font-size: 12px; }
-body.sidebar-main .iq-sidebar-logo { transform: translateX(-80px); }
 .mb0 { margin-bottom: 0; }
 .iq-sidebar-logo .logo-title { margin-bottom: 0; }
 .iq-sidebar-menu .iq-menu li a .iq-arrow-right { height: 0;}
@@ -20237,4 +20236,11 @@ body { font-family: 'Poppins', sans-serif;}
 
 @media (max-width: 991px) {
     body.sidebar-main .iq-sidebar-logo { transform: unset; }
+}
+
+/* This css apply only on 100% or more zoom */
+@media screen and (max-resolution: 1dppx) {
+    body.sidebar-main .iq-sidebar-logo {
+        transform: translateX(-80px);
+    }
 }
