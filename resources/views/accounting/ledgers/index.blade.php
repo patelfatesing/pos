@@ -81,7 +81,7 @@
             <div class="table-responsive rounded mb-3">
                 <table class="table table-striped table-bordered nowrap" id="ledgers_table">
                     <thead>
-                        <tr>
+                        <tr class="ligth ligth-data">
                             <th>Sr</th>
                             <th>Name</th>
                             <th>Group</th>
@@ -168,7 +168,8 @@
                     },
                     {
                         data: 'branch_name',
-                        name: 'branch_name'
+                        name: 'branch_name',
+                        orderable: false,
                     },
                     {
                         data: 'opening_balance',
@@ -176,7 +177,8 @@
                     },
                     {
                         data: 'opening_type',
-                        name: 'opening_type'
+                        name: 'opening_type',
+                        orderable: false,
                     },
                     {
                         data: 'is_active',

@@ -2019,6 +2019,31 @@ class Report2Controller extends Controller
         return $pdf->stream($fileName);
     }
 
+    public function balanceSheetPdf(Request $request)
+    {
+        // 1) Reuse the JSON method
+        $json = $this->getBalanceSheetData($request);
+        $data = $json->getData(true);
+
+        // 2) Optional: create a nice filename
+        $period    = $data['header']['period'] ?? now()->toDateString();
+        $branch    = $data['header']['branch'] ?? 'All-Branches';
+        $safeName  = preg_replace('/[^A-Za-z0-9\- ]/', '', $branch);
+        $fileName  = "Balance-Sheet_{$safeName}_" . str_replace([' to ', ' '], ['_', ''], $period) . ".pdf";
+
+        // 3) Render Blade to PDF
+        $pdf = app('dompdf.wrapper');
+        $pdf->setPaper('A4', 'portrait');
+        $pdf->loadView('reports.balance_sheet_pdf', [
+            'payload' => $data,
+        ])->setOptions([
+            'isRemoteEnabled' => true,
+            'dpi'             => 144,
+        ]);
+
+        return $pdf->stream($fileName);
+    }
+
     public function balanceSheet(Request $request)
     {
         // For the branch filter dropdown

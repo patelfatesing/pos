@@ -1129,7 +1129,7 @@ class DashboardController extends Controller
             $html .= '
                     <tr>
                         <td class="border-left-0">
-                            <span class="product-name font-weight-bold text-primary">' . e($product->product_name) . '</span>
+                            <span>' . e($product->product_name) . '</span>
                         </td>
                         <td class="text-center">
                             <span class="badge badge-soft-info px-2 py-1 font-weight-bold" style="font-size: 11px;">' . e($product->subcategory) . '</span>
