@@ -189,7 +189,7 @@
         letter-spacing: 2px;
         color: var(--lh-gold-dark);
         margin-bottom: 14px;
-        font-family: fangsong;
+        /* font-family: fangsong; */
     }
 
     .lh-tag::after {
@@ -512,7 +512,7 @@
 
             <div class="lh-row">
                 <label class="lh-check" for="customCheck1">
-                    <input type="checkbox" id="customCheck1" name="remember" checked>
+                    <input type="checkbox" id="customCheck1" name="remember">
                     <span class="box"><i class="fa fa-check"></i></span>
                     Remember Me
                 </label>

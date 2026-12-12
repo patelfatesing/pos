@@ -4,8 +4,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <style>
-     
-
         .verify-box {
             padding: 5px 12px;
             border-radius: 20px;
@@ -55,9 +53,24 @@
             /* soft yellow */
             border: 1px solid #ffeeba;
         }
-    </style>
 
-   
+        .table td {
+            padding: 2px 10px !important;
+            border-bottom: 1px solid #DCDFE8;
+            color: #110A57; 
+            font-size: 14px;
+        }
+
+        .form-control-sm {
+            height: 25px !important;
+            line-height: 25px !important; 
+        }
+        
+        .table.dataTable {
+            border: 1px solid #dcdfe8;
+        }
+
+    </style>
 
     <div class="content-page">
         <div class="container-fluid">
@@ -166,7 +179,7 @@
                 <div class="col-12">
 
                     <div class="table-responsive rounded">
-                        <table class="table table-striped table-bordered nowrap">
+                        <table class="table table-striped table-bordered nowrap dataTable" id="stock_detail_table">
                             <thead class="bg-white">
                                 <tr class="ligth ligth-data">
                                     <th>Sr No</th>
@@ -176,10 +189,10 @@
                                     <th>Transfer In</th>
                                     <th>Transfer Out</th>
                                     <th>Sold</th>
-                                    <th>Modify +</th>
-                                    <th>Modify -</th>
+                                    {{-- <th>Modify +</th> --}}
+                                    {{-- <th>Modify -</th> --}}
                                     <th>Closing</th>
-                                    <th>Physical</th>
+                                    <th class="text-center">Physical</th>
                                     <th>Difference</th>
                                 </tr>
                             </thead>
@@ -187,7 +200,7 @@
                             <tbody>
                                 @php
                                     $totalOpening = $totalAdded = $totalTransferred = $totalSold = $totalClosing = 0;
-                                    $totalPhysical = $totalDifference = $totalModifyAdd = $totalModifyRemove = 0;
+                                    $totalPhysical = $totalDifference = 0;
                                 @endphp
                                 @php $sr = 1; @endphp
                                 @forelse ($rawStockData as $stock)
@@ -199,8 +212,6 @@
                                         $totalClosing += $stock->closing_stock;
                                         $totalPhysical += $stock->physical_stock ?? 0;
                                         $totalDifference += $stock->difference_in_stock;
-                                        $totalModifyAdd += $stock->modify_sale_add_qty;
-                                        $totalModifyRemove += $stock->modify_sale_remove_qty;
                                     @endphp
 
                                     <tr
@@ -213,8 +224,8 @@
                                         <td>{{ $stock->added_stock }}</td>
                                         <td>{{ $stock->transferred_stock }}</td>
                                         <td>{{ $stock->sold_stock }}</td>
-                                        <td>{{ $stock->modify_sale_add_qty }}</td>
-                                        <td>{{ $stock->modify_sale_remove_qty }}</td>
+                                        {{-- <td>{{ $stock->modify_sale_add_qty }}</td> --}}
+                                        {{-- <td>{{ $stock->modify_sale_remove_qty }}</td> --}}
                                         <td>{{ $stock->closing_stock }}</td>
                                         <td>
                                             <input type="number" class="form-control form-control-sm physical-input"
@@ -228,7 +239,7 @@
 
                                 @empty
                                     <tr>
-                                        <td colspan="11" class="text-center text-muted">No stock data available</td>
+                                        <td colspan="10" class="text-center text-muted">No stock data available</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -241,8 +252,8 @@
                                     <th>{{ $totalAdded }}</th>
                                     <th>{{ $totalTransferred }}</th>
                                     <th>{{ $totalSold }}</th>
-                                    <th>{{ $totalModifyAdd }}</th>
-                                    <th>{{ $totalModifyRemove }}</th>
+                                    {{-- <th>{{ $totalModifyAdd }}</th> --}}
+                                    {{-- <th>{{ $totalModifyRemove }}</th> --}}
                                     <th>{{ $totalClosing }}</th>
                                     <th>{{ $totalPhysical }}</th>
                                     <th class="{{ $totalDifference != 0 ? 'highlight-diff' : '' }}">

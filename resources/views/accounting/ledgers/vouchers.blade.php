@@ -1,14 +1,10 @@
-@extends('layouts.backend.datatable_layouts')
 
-@section('styles')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+@extends('layouts.backend.layouts')
+
+@section('page-content')
 
     <style>
         /* ================= TALLY LOOK ================= */
-        body {
-            background: #f2f2f2;
-        }
-
         .tally-header {
             background: #AFBEFA;
             color: #fff;
@@ -84,11 +80,6 @@
             text-align: right;
         }
 
-        .content-page.accounting-ledgers-page {
-            padding: 90px 0 0;
-            min-height: auto;
-        }
-
         /* ================= FOOTER BALANCE ================= */
         .tally-balance {
             font-family: monospace;
@@ -121,7 +112,7 @@
             min-width: 240px;
             z-index: 10;
             width: 100%;
-            border-width: 1px 0px;
+            border-width: 1px 0;
         }
 
         .tally-footer-right table {
@@ -146,10 +137,6 @@
         .tally-closing td {
             border-top: 1px solid #999;
             padding-top: 6px;
-        }
-
-        .accounting-ledgers-page table.dataTable {
-            margin: 0 !important;
         }
 
         .ledger-title {
@@ -178,82 +165,96 @@
             min-height: calc(100vh - 350px);
         }
     </style>
-@endsection
 
-@section('page-content')
-    <div class="wrapper">
-        <div class="content-page accounting-ledgers-page">
-            <div class="container-fluid">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 
-                <!-- ================= HEADER ================= -->
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <div class="ledger-title">
-                        <h4 class="mb-0">Ledger Vouchers — {{ $ledger->name }}</h4>
-                        <p class="mb-0">
-                            <small id="dateRangeLabel" style="cursor:pointer;">
-                                {{ $start }} to {{ $end }}
-                            </small>
-                        </p>
+    <div class="content-page">
+        <div class="container-fluid">
 
-                        <!-- hidden input (required for plugin) -->
-                        <input type="text" id="daterange" style="position:absolute; opacity:0;" />
-                    </div>
-                    <h5 class="title-table">LIQUOR HUB</h5>
-                    <div class="controls">
-                        <a href="{{ route('accounting.vouchers.create') }}" class="btn btn-success btn-sm">
-                            Add Voucher
-                        </a>
+            <!-- ================= HEADER ================= -->
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between">
 
-                        <button id="printBtn" class="btn btn-success btn-sm">Print</button>
-                        <button onclick="window.history.back()" class="btn btn-warning btn-sm">
-                            Back
-                        </button>
+                <div class="ledger-title">
+                    <h4 class="mb-0">Ledger Vouchers — {{ $ledger->name }}</h4>
 
-                        {{-- <input type="text" id="daterange" class="form-control d-inline-block" style="width:210px" />
+                    <p class="mb-0">
+                        <small id="dateRangeLabel" style="cursor:pointer;">
+                            {{ $start }} to {{ $end }}
+                        </small>
+                    </p>
+
+                    <!-- hidden input (required for plugin) -->
+                    <input type="text" id="daterange" style="position:absolute; opacity:0;" />
+                </div>
+
+                <h5 class="title-table">LIQUOR HUB</h5>
+
+                <div class="controls">
+                    <a href="{{ route('accounting.vouchers.create') }}" class="btn btn-success btn-sm">
+                        Add Voucher
+                    </a>
+
+                    <button id="printBtn" class="btn btn-success btn-sm">Print</button>
+
+                    <button onclick="window.history.back()" class="btn btn-warning btn-sm">
+                        Back
+                    </button>
+
+                    {{-- <input type="text" id="daterange" class="form-control d-inline-block" style="width:210px" />
                         <button id="applyFilter" class="btn btn-light btn-sm">Apply</button> --}}
-                    </div>
                 </div>
-
-                <!-- ================= TABLE ================= -->
-                <table id="vouchersTable" class="display border" style="width:100%">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Particulars</th>
-                            <th>Vch Type</th>
-                            <th>Vch No</th>
-                            <th>Debit</th>
-                            <th>Credit</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-
-                <!-- ================= BALANCE FOOTER ================= -->
-                <div class="tally-footer-right">
-                    <table>
-                        <tr>
-                            <td>Opening Balance:</td>
-                            <td id="openingBalance">-</td>
-                        </tr>
-                        <tr>
-                            <td>Current Balance:</td>
-                            <td id="currentTotal">-</td>
-                        </tr>
-                        <tr class="tally-closing">
-                            <td>Closing Balance:</td>
-                            <td id="closingBalance">-</td>
-                        </tr>
-                    </table>
-                </div>
-
 
             </div>
+
+            <div class="card">
+                <div class="card-body">
+
+                    <!-- ================= TABLE ================= -->
+                    <table id="vouchersTable" class="display border" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Particulars</th>
+                                <th>Vch Type</th>
+                                <th>Vch No</th>
+                                <th>Debit</th>
+                                <th>Credit</th>
+                            </tr>
+                        </thead>
+
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+            </div>
+
+            <!-- ================= BALANCE FOOTER ================= -->
+            <div class="tally-footer-right">
+                <table>
+                    <tr>
+                        <td>Opening Balance:</td>
+                        <td id="openingBalance">-</td>
+                    </tr>
+
+                    <tr>
+                        <td>Current Balance:</td>
+                        <td id="currentTotal">-</td>
+                    </tr>
+
+                    <tr class="tally-closing">
+                        <td>Closing Balance:</td>
+                        <td id="closingBalance">-</td>
+                    </tr>
+                </table>
+            </div>
+
         </div>
     </div>
+
 @endsection
 
 @section('scripts')
+
     <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
@@ -264,7 +265,7 @@
 
         $(document).ready(function() {
 
-            // ✅ Init Date Range Picker
+            // Initialize Date Range Picker
             $('#daterange').daterangepicker({
                 startDate: moment(start),
                 endDate: moment(end),
@@ -277,20 +278,20 @@
                 $('#daterange').data('daterangepicker').show();
             });
 
-            // ✅ Auto reload when date selected
+            // Auto reload when date selected
             $('#daterange').on('apply.daterangepicker', function(ev, picker) {
 
                 start = picker.startDate.format('YYYY-MM-DD');
                 end = picker.endDate.format('YYYY-MM-DD');
 
-                // update label
+                // Update label
                 $('#dateRangeLabel').text(start + ' to ' + end);
 
-                // reload table
+                // Reload table
                 table.ajax.reload();
             });
 
-            // ✅ DataTable
+            // DataTable
             table = $('#vouchersTable').DataTable({
                 processing: true,
                 serverSide: false,
@@ -299,15 +300,18 @@
 
                 ajax: {
                     url: "{{ route('accounting.ledgers.vouchers.data', $ledger->id) }}",
+
                     data: function(d) {
                         d.start_date = start;
                         d.end_date = end;
                     },
+
                     dataSrc: function(json) {
 
                         const opening = json.opening || {
                             balance: 0
                         };
+
                         $('#openingBalance').text(
                             (opening.balance >= 0 ? 'Dr ' : 'Cr ') +
                             Math.abs(opening.balance)
@@ -317,6 +321,7 @@
                             total_debit: 0,
                             total_credit: 0
                         };
+
                         $('#currentTotal').text(
                             'Dr ' + period.total_debit +
                             ' | Cr ' + period.total_credit
@@ -375,4 +380,5 @@
 
         });
     </script>
+
 @endsection

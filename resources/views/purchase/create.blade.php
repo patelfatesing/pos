@@ -50,13 +50,13 @@
     #product_table thead th { white-space: nowrap; position: relative; z-index: 1; }
 
     #product_table th:nth-child(1), #product_table td:nth-child(1) { width: 40px; text-align: center; }
-    #product_table th:nth-child(2), #product_table td:nth-child(2) { width: auto; overflow: visible; }
-    #product_table th:nth-child(3), #product_table td:nth-child(3) { width: 110px; }
-    #product_table th:nth-child(4), #product_table td:nth-child(4) { width: 180px; }
-    #product_table th:nth-child(5), #product_table td:nth-child(5) { width: 110px; }
-    #product_table th:nth-child(6), #product_table td:nth-child(6) { width: 90px; }
-    #product_table th:nth-child(7), #product_table td:nth-child(7) { width: 110px; }
-    #product_table th:nth-child(8), #product_table td:nth-child(8) { width: 110px; }
+    #product_table th:nth-child(2), #product_table td:nth-child(2) { width: 150px; overflow: visible; }
+    #product_table th:nth-child(3), #product_table td:nth-child(3) { width: 80px; }
+    #product_table th:nth-child(4), #product_table td:nth-child(4) { width: 150px; }
+    #product_table th:nth-child(5), #product_table td:nth-child(5) { width: 80px; }
+    #product_table th:nth-child(6), #product_table td:nth-child(6) { width: 80px; }
+    #product_table th:nth-child(7), #product_table td:nth-child(7) { width: 90px; }
+    #product_table th:nth-child(8), #product_table td:nth-child(8) { width: 90px; }
     #product_table th:nth-child(9), #product_table td:nth-child(9), #product_table td.action-col { width: 60px; text-align: center; }
 
     #product_table .form-control { min-width: 0; width: 100%; padding: 0.3rem 0.35rem; font-size: 0.85rem; }
@@ -222,7 +222,7 @@
                                     <hr style="margin-top: 0px;" />
 
                                     {{-- PRODUCTS TABLE --}}
-                                    <div class="table-responsive mb-3 product-table-wrapper">
+                                    <div class="table-responsive mb-2 product-table-wrapper">
                                         <table class="table table-bordered mb-0" id="product_table">
                                             <thead class="table-light">
                                                 <tr>
@@ -230,9 +230,9 @@
                                                     <th class="text-center">Product</th>
                                                     <th class="text-center">Batch</th>
                                                     <th class="text-center">MFG Date</th>
-                                                    <th class="text-center">MRP Rate</th>
+                                                    <th class="text-center">MRP</th>
                                                     <th class="text-center">Qty</th>
-                                                    <th class="text-center">Cost Price</th>
+                                                    <th class="text-center">Cost</th>
                                                     <th class="text-center">Amount</th>
                                                     <th class="action-col text-center">Action</th>
                                                 </tr>
@@ -291,7 +291,7 @@
                                     <div class="row">
                                         <div class="offset-lg-8 col-lg-4">
                                             <div class="rounded">
-                                                <div class="p-3 d-flex justify-content-end align-items-center gap-2">
+                                                <div class="d-flex justify-content-end align-items-center gap-2">
                                                     <h4 class="mb-0 mr-2">Sub Total: </h4>
                                                     <input hidden class="total_amt">
                                                     <h3 class="mb-0 text-primary font-weight-700" id="total">₹0.00</h3>
@@ -384,7 +384,7 @@
                                         {{-- RIGHT: BILLING DETAILS --}}
                                         <div class="col-lg-4 ml-auto" id="billing-column">
                                             <div class="or-detail rounded">
-                                                <div class="p-3">
+                                                <div class="p-3" style="padding-bottom: 2px !important;">
                                                     <h5 class="mb-3">Billing Details</h5>
 
                                                     {{-- Vendor 1 --}}
@@ -654,7 +654,8 @@
         productDropdownWidth = Math.min(Math.ceil(maxTextWidth) + 40, $(window).width() - 40);
 
         // table keeps real width -> wrapper scrolls when screen is small
-        $('#product_table')[0].style.setProperty('min-width', (OTHER_COLS_WIDTH + colWidth) + 'px', 'important');
+
+        // $('#product_table')[0].style.setProperty('min-width', (OTHER_COLS_WIDTH + colWidth) + 'px', 'important');
     }
 
     // =====================================================

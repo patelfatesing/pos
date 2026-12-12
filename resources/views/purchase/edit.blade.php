@@ -53,13 +53,13 @@
     #product_table thead th { white-space: nowrap; position: relative; z-index: 1; }
 
     #product_table th:nth-child(1), #product_table td:nth-child(1) { width: 40px; text-align: center; }
-    #product_table th:nth-child(2), #product_table td:nth-child(2) { width: auto; overflow: visible; }
-    #product_table th:nth-child(3), #product_table td:nth-child(3) { width: 110px; }
-    #product_table th:nth-child(4), #product_table td:nth-child(4) { width: 180px; }
-    #product_table th:nth-child(5), #product_table td:nth-child(5) { width: 110px; }
-    #product_table th:nth-child(6), #product_table td:nth-child(6) { width: 90px; }
-    #product_table th:nth-child(7), #product_table td:nth-child(7) { width: 110px; }
-    #product_table th:nth-child(8), #product_table td:nth-child(8) { width: 110px; }
+    #product_table th:nth-child(2), #product_table td:nth-child(2) { width: 150px; overflow: visible; }
+    #product_table th:nth-child(3), #product_table td:nth-child(3) { width: 80px; }
+    #product_table th:nth-child(4), #product_table td:nth-child(4) { width: 150px; }
+    #product_table th:nth-child(5), #product_table td:nth-child(5) { width: 80px; }
+    #product_table th:nth-child(6), #product_table td:nth-child(6) { width: 80px; }
+    #product_table th:nth-child(7), #product_table td:nth-child(7) { width: 90px; }
+    #product_table th:nth-child(8), #product_table td:nth-child(8) { width: 90px; }
     #product_table th:nth-child(9), #product_table td:nth-child(9), #product_table td.action-col { width: 60px; text-align: center; }
 
     #product_table .form-control { min-width: 0; width: 100%; padding: 0.3rem 0.35rem; font-size: 0.85rem; }
@@ -234,9 +234,9 @@
                                                     <th class="text-center">Product</th>
                                                     <th class="text-center">Batch</th>
                                                     <th class="text-center">MFG Date</th>
-                                                    <th class="text-center">MRP Rate</th>
+                                                    <th class="text-center">MRP</th>
                                                     <th class="text-center">Qty</th>
-                                                    <th class="text-center">Cost Price</th>
+                                                    <th class="text-center">Cost</th>
                                                     <th class="text-center">Amount</th>
                                                     <th class="action-col text-center">Action</th>
                                                 </tr>
@@ -658,7 +658,7 @@
         productDropdownWidth = Math.min(Math.ceil(maxTextWidth) + 40, $(window).width() - 40);
 
         // table keeps real width -> wrapper scrolls when screen is small
-        $('#product_table')[0].style.setProperty('min-width', (OTHER_COLS_WIDTH + colWidth) + 'px', 'important');
+        // $('#product_table')[0].style.setProperty('min-width', (OTHER_COLS_WIDTH + colWidth) + 'px', 'important');
     }
 
     // =====================================================
