@@ -1,9 +1,26 @@
 @extends('layouts.backend.datatable_layouts')
+
 @section('page-content')
+    <style>
+        #users_table {
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        #users_table th,
+        #users_table td {
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+
+        .users-table-wrapper {
+            overflow-x: hidden !important;
+        }
+    </style>
+
     <div class="content-page">
         <div class="container-fluid">
             <!-- Page Header -->
-
             <div class="row align-items-center">
                 <div class="col-lg-12">
                     <div class="card-header mb-1 d-flex flex-wrap align-items-center justify-content-between">
@@ -22,23 +39,21 @@
             <!-- Table -->
             <div class="row">
                 <div class="col-12">
-                    <div class="table-responsive rounded">
-                        <table class="table table-striped table-bordered nowrap" id="users_table">
+                    <div class="table-responsive rounded users-table-wrapper">
+                        <table class="table table-striped table-bordered text-center w-100" id="users_table">
                             <thead class="bg-white">
                                 <tr class="ligth ligth-data">
-                                    <th>Sr No</th> <!-- Added this line -->
-                                    {{-- <th>
-                                            <b>N</b>ame
-                                        </th> --}}
-                                    <th>Username</th>
+                                    <th class="text-center">Sr No</th>
+                                    {{-- <th><b>N</b>ame</th> --}}
+                                    <th class="text-center">Username</th>
                                     {{-- <th>Email</th>
                                         <th>Phone Number</th> --}}
-                                    <th>Role</th>
-                                    <th>Branch</th>
-                                    <th>Status</th>
-                                    <th>Created Date</th>
-                                    <th>Updated Date</th>
-                                    <th>Action</th>
+                                    <th class="text-center">Role</th>
+                                    <th class="text-center">Branch</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Created Date</th>
+                                    <th class="text-center">Updated Date</th>
+                                    <th class="text-center">Action</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
@@ -68,7 +83,6 @@
                         <div class="mb-3">
                             <label for="new_password" class="form-label">New Password</label>
                             <input type="password" class="form-control" id="new_password" name="new_password" required>
-                            <!-- Eye icon -->
                             <span class="position-absolute" style="top: 65px; right: 25px; cursor: pointer;"
                                 onclick="togglePasswordVisibility()">
                                 <i id="togglePasswordIcon" class="fa fa-eye"></i>
@@ -104,12 +118,16 @@
                 }
             });
 
-            $('#users_table').DataTable().clear().destroy();
+            if ($.fn.DataTable.isDataTable('#users_table')) {
+                $('#users_table').DataTable().clear().destroy();
+            }
 
             const table = $('#users_table').DataTable({
                 processing: true,
                 serverSide: true,
-                responsive: true,
+                responsive: false,
+                autoWidth: false,
+                scrollX: false,
                 language: {
                     search: "",
                     lengthMenu: "_MENU_"
@@ -119,13 +137,14 @@
                     type: 'POST',
                     data: function(d) {
                         d.status = $('#status').val();
+                        if (d.length == -1) {
+                            d.length = 100000;
+                        }
                     }
                 },
                 dom: "<'row dt_height'<'col-md-12 d-flex justify-content-end align-items-center'f l>>t<'row'<'col-md-6'i><'col-md-6'p>>",
-                initComplete: function() {
-                    $('.dataTables_filter input').attr("placeholder", "Search List...");
-                },
-                columns: [{
+                columns: [
+                    {
                         data: null,
                         name: 'sr_no',
                         orderable: false,
@@ -134,22 +153,12 @@
                             return meta.row + meta.settings._iDisplayStart + 1;
                         }
                     },
-                    // {
-                    //     data: 'name'
-                    // },
                     {
                         data: 'username'
                     },
-                    // {
-                    //     data: 'email'
-                    // },
-                    // {
-                    //     data: 'phone_number'
-                    // },
                     {
                         data: 'role_name'
                     },
-
                     {
                         data: 'branch_name'
                     },
@@ -171,22 +180,28 @@
                 order: [
                     [6, 'desc']
                 ],
-                aoColumnDefs: [{
-                    bSortable: false,
-                    aTargets: [2, 3, 4, 6]
-                }],
+                columnDefs: [
+                    {
+                        targets: '_all',
+                        className: 'text-center align-middle'
+                    },
+                    {
+                        orderable: false,
+                        targets: [2, 3, 4, 6]
+                    }
+                ],
                 lengthMenu: [
                     [10, 25, 50, 100, -1],
                     [10, 25, 50, 100, "All"]
                 ],
                 pageLength: 10,
-
                 buttons: [{
                     extend: 'collection',
                     text: '<i class="fa fa-download"></i>',
                     className: 'btn btn-info btn-sm',
                     autoClose: true,
-                    buttons: [{
+                    buttons: [
+                        {
                             extend: 'excelHtml5',
                             text: '<i class="fa fa-file-excel-o"></i> Excel',
                             title: 'User List',
@@ -201,28 +216,16 @@
                             filename: 'user_list',
                             orientation: 'landscape',
                             pageSize: 'A4',
-
                             exportOptions: {
                                 columns: [0, 1, 2, 3, 4, 5]
                             },
-
                             customize: function(doc) {
-
-                                // REMOVE default title
                                 doc.content.splice(0, 1);
-
-                                // CENTER TABLE
                                 doc.content[0].alignment = 'center';
-
-                                // MAKE TABLE WIDTH FULL PAGE
-                                doc.content[0].table.widths = ['auto', '*', '*', '*', '*',
-                                    '*'
-                                ];
-
+                                doc.content[0].table.widths = ['auto', '*', '*', '*', '*', '*'];
                                 doc.styles.tableHeader.alignment = 'center';
 
                                 var tableBody = doc.content[0].table.body;
-
                                 for (var i = 1; i < tableBody.length; i++) {
                                     tableBody[i][0].alignment = 'center';
                                     tableBody[i][1].alignment = 'left';
@@ -232,12 +235,13 @@
                                     tableBody[i][5].alignment = 'center';
                                 }
 
-                                // HEADER
                                 doc.content.unshift({
                                     margin: [0, 0, 0, 12],
-                                    columns: [{
+                                    columns: [
+                                        {
                                             width: '33%',
-                                            columns: [{
+                                            columns: [
+                                                {
                                                     image: pdfLogo,
                                                     width: 30
                                                 },
@@ -259,8 +263,7 @@
                                         },
                                         {
                                             width: '33%',
-                                            text: 'Generated: ' + new Date()
-                                                .toLocaleString(),
+                                            text: 'Generated: ' + new Date().toLocaleString(),
                                             alignment: 'right',
                                             fontSize: 9,
                                             margin: [0, 8, 0, 0]
@@ -275,7 +278,7 @@
                     ]
                 }],
                 initComplete: function() {
-                    // Inject status filter in correct order
+                    $('.dataTables_filter input').attr("placeholder", "Search List...");
                     $('<div class="status-filter">' +
                         '<select id="status" class="form-control form-control-sm">' +
                         '<option value="">All Status</option>' +
@@ -291,7 +294,6 @@
         });
 
         function delete_user(id) {
-
             Swal.fire({
                 title: "Are you sure?",
                 text: "You won't be able to revert this!",
@@ -301,8 +303,8 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        type: "POST", // "method" also works
-                        url: "{{ url('users/delete') }}", // Ensure correct Laravel URL
+                        type: "POST",
+                        url: "{{ url('users/delete') }}",
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
@@ -311,17 +313,15 @@
                         },
                         success: function(response) {
                             Swal.fire("Deleted!", "The user has been deleted.", "success").then(() => {
-                                $('#users_table').DataTable().ajax.reload(null,
-                                    false); // ✅ Only reload DataTable
+                                $('#users_table').DataTable().ajax.reload(null, false);
                             });
                         },
                         error: function(xhr) {
-                            swal("Error!", "Something went wrong.", "error");
+                            Swal.fire("Error!", "Something went wrong.", "error");
                         }
                     });
                 }
             });
-
         }
 
         function statusChange(id, newStatus) {
@@ -335,7 +335,7 @@
                 if (result.isConfirmed) {
                     $.ajax({
                         type: "POST",
-                        url: "{{ url('users/status-change') }}", // Update this to your route
+                        url: "{{ url('users/status-change') }}",
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
@@ -345,8 +345,7 @@
                         },
                         success: function(response) {
                             Swal.fire("Success!", "Status has been changed.", "success").then(() => {
-                                $('#users_table').DataTable().ajax.reload(null,
-                                    false); // ✅ Only reload DataTable
+                                $('#users_table').DataTable().ajax.reload(null, false);
                             });
                         },
                         error: function(xhr) {
@@ -359,12 +358,10 @@
 
         function openChangePasswordModal(userId) {
             $('#password_user_id').val(userId);
-            // $('#changePasswordModal').modal('show');
             if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
                 var myModal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
                 myModal.show();
             } else {
-                // For Bootstrap 4 (with jQuery)
                 $('#changePasswordModal').modal('show');
             }
         }
@@ -390,17 +387,14 @@
                 },
                 error: function(xhr) {
                     let errorMsg = "Failed to update password.";
-
                     if (xhr.responseJSON && xhr.responseJSON.errors) {
                         const errors = xhr.responseJSON.errors;
                         errorMsg = Object.values(errors).flat().join('\n');
                     } else if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMsg = xhr.responseJSON.message;
                     }
-
                     Swal.fire("Error!", errorMsg, "error");
                 }
-
             });
         });
 
