@@ -50,7 +50,7 @@ $branch = Branch::where('is_deleted', 'no')->pluck('name', 'id');
         top: 0;
         left: auto;
         right: 0;
-        width: calc(100% - 220px);
+        /* width: calc(100% - 220px); */
         display: flex;
         align-items: center;
         z-index: 99;

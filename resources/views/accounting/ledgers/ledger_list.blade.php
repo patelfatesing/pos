@@ -1,14 +1,12 @@
-@extends('layouts.backend.datatable_layouts')
 
-@section('styles')
+@extends('layouts.backend.layouts')
+
+@section('page-content')
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 
     <style>
         /* ================= TALLY LOOK ================= */
-        body {
-            background: #f2f2f2;
-        }
-
         .tally-header {
             background: #32bdea;
             color: #fff;
@@ -84,11 +82,6 @@
             text-align: right;
         }
 
-        .content-page.accounting-ledgers-page {
-            padding: 90px 0 0;
-            min-height: auto;
-        }
-
         /* ================= FOOTER BALANCE ================= */
         .tally-balance {
             font-family: monospace;
@@ -121,7 +114,7 @@
             min-width: 240px;
             z-index: 10;
             width: 100%;
-            border-width: 1px 0px;
+            border-width: 1px 0;
         }
 
         .tally-footer-right table {
@@ -148,10 +141,6 @@
             padding-top: 6px;
         }
 
-        .accounting-ledgers-page table.dataTable {
-            margin: 0 !important;
-        }
-
         .ledger-title {
             font-size: 0;
         }
@@ -167,34 +156,36 @@
             font-size: 12px;
         }
 
-        /* .controls .btn {
-                        background: #fff;
-                        border: 1px solid #ccc;
-                        color: #333;
-                    }
+        /*
+        .controls .btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            color: #333;
+        }
 
-                    .controls .btn-secondary {
-                        background: #32BDEA;
-                        border: 1px solid #32BDEA;
-                        color: #fff;
-                    } */
+        .controls .btn-secondary {
+            background: #32BDEA;
+            border: 1px solid #32BDEA;
+            color: #fff;
+        }
+        */
 
         div.dataTables_wrapper {
             min-height: calc(100vh - 350px);
         }
     </style>
-@endsection
 
-@section('page-content')
-    <div class="content-page accounting-ledgers-page">
+    <div class="content-page">
         <div class="container-fluid">
 
             <!-- ================= HEADER ================= -->
-            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between">
 
                 <!-- LEFT SIDE -->
                 <div class="ledger-title">
-                    <h4 class="mb-0">Ledger Vouchers — {{ $ledger->name }}</h4>
+                    <h4 class="mb-0">
+                        Ledger Vouchers — {{ $ledger->name }}
+                    </h4>
                 </div>
 
                 <!-- CENTER TITLE -->
@@ -211,7 +202,9 @@
                         Add Voucher
                     </a>
 
-                    <button id="printBtn" class="btn btn-success btn-sm">Print</button>
+                    <button id="printBtn" class="btn btn-success btn-sm">
+                        Print
+                    </button>
 
                     <button onclick="window.history.back()" class="btn btn-secondary btn-sm">
                         Back
@@ -225,29 +218,18 @@
             <table id="vouchersTable" class="display border" style="width:100%">
 
                 <thead>
-
                     <tr>
-
                         <th>Date</th>
-
                         <th>Particulars</th>
-
                         <th>Vch Type</th>
-
                         <th>Vch No</th>
-
                         <th class="text-end">Debit</th>
-
                         <th class="text-end">Credit</th>
-
                         <th class="text-end">Balance</th>
-
                     </tr>
-
                 </thead>
 
                 <tbody>
-
                     @forelse($rows as $row)
                         <tr>
 
@@ -256,7 +238,6 @@
                             </td>
 
                             <td class="col-particulars">
-
                                 <strong>
                                     {{ $row['particulars'] }}
                                 </strong>
@@ -265,56 +246,40 @@
                                     <br>
 
                                     <small style="color:#777">
-
                                         {{ $row['narration'] }}
-
                                     </small>
                                 @endif
-
                             </td>
 
                             <td class="text-center">
-
                                 <a href="{{ $row['edit_url'] }}" style="color:#007bff; text-decoration:none;">
-
                                     {{ $row['voucher_type'] }}
-
                                 </a>
-
                             </td>
 
                             <td class="text-center">
-
                                 {{ $row['voucher_no'] }}
-
                             </td>
 
                             <td class="text-end">
-
                                 @if ($row['debit'] > 0)
                                     {{ number_format($row['debit'], 2) }}
                                 @endif
-
                             </td>
 
                             <td class="text-end">
-
                                 @if ($row['credit'] > 0)
                                     {{ number_format($row['credit'], 2) }}
                                 @endif
-
                             </td>
 
                             <td class="text-end">
-
                                 {{ $row['balance'] }}
-
                             </td>
 
                         </tr>
 
                     @empty
-
                         <tr>
                             <td></td>
                             <td></td>
@@ -325,102 +290,70 @@
                             <td></td>
                         </tr>
                     @endforelse
-
                 </tbody>
 
             </table>
 
             <!-- ================= FOOTER ================= -->
-
             <div class="tally-footer-right">
 
                 <table>
-
                     <tr>
-
                         <td>Opening Balance:</td>
-
                         <td>
-
                             {{ number_format(abs($openingBalance), 2) }}
-
                             {{ $openingBalance >= 0 ? 'Dr' : 'Cr' }}
-
                         </td>
-
                     </tr>
 
                     <tr>
-
                         <td>Total Debit:</td>
-
                         <td>
-
                             {{ number_format($totalDebit, 2) }}
-
                         </td>
-
                     </tr>
 
                     <tr>
-
                         <td>Total Credit:</td>
-
                         <td>
-
                             {{ number_format($totalCredit, 2) }}
-
                         </td>
-
                     </tr>
 
                     <tr class="tally-closing">
-
                         <td>Closing Balance:</td>
-
                         <td>
-
                             {{ number_format(abs($closingBalance), 2) }}
-
                             {{ $closingBalance >= 0 ? 'Dr' : 'Cr' }}
-
                         </td>
-
                     </tr>
-
                 </table>
 
             </div>
 
-
-
         </div>
     </div>
+
 @endsection
 
 @section('scripts')
-    <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
     <script>
         $(document).ready(function() {
 
+            // DataTable Initialization
             $('#vouchersTable').DataTable({
-
                 ordering: false,
-
                 paging: true,
-
                 searching: true,
-
                 info: false,
-
                 pageLength: 50
             });
 
             let start = moment().subtract(29, 'days');
-
             let end = moment();
 
             function cb(start, end) {
@@ -432,14 +365,13 @@
                 );
             }
 
+            // Date Range Picker
             $('#daterange').daterangepicker({
 
                 startDate: start,
-
                 endDate: end,
 
                 ranges: {
-
                     'Today': [moment(), moment()],
 
                     'Last 7 Days': [
@@ -467,20 +399,21 @@
 
             cb(start, end);
 
+            // Reload page when date range changes
             $('#daterange').on('apply.daterangepicker', function(ev, picker) {
 
                 let from = picker.startDate.format('YYYY-MM-DD');
-
                 let to = picker.endDate.format('YYYY-MM-DD');
 
                 let url = new URL(window.location.href);
 
                 url.searchParams.set('start_date', from);
-
                 url.searchParams.set('end_date', to);
 
                 window.location.href = url.toString();
             });
+
         });
     </script>
+
 @endsection

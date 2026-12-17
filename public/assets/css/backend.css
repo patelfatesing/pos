@@ -7134,7 +7134,7 @@ a.text-light-gray:hover, a.text-light-gray:focus {
         display: block;
         color: #676E8A;
         position: relative;
-        padding: 15px 20px 15px 20px;
+        padding: 13px 20px 13px 20px;
         margin-bottom: 5px;
         margin-right: 10px;
         line-height: 18px;
@@ -7241,7 +7241,10 @@ a.text-light-gray:hover, a.text-light-gray:focus {
   background: transparent; }
 
 .sidebar-default .iq-sidebar-menu .iq-menu li ul li a {
-  padding-left: 40px; }
+  padding-left: 40px; 
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
 
 .sidebar-default .iq-sidebar-menu .iq-menu li ul ul li > a {
   padding-left: 60px; }
@@ -20213,7 +20216,6 @@ i { vertical-align: middle; }
 .title-table { font-size: 14px; font-weight: bold; margin: 0; min-width: 30%; }
 .card-header h4 { font-size: 20px; line-height: 24px; }
 .accounting-ledgers-page .add-list.btn { padding: 4px 8px; font-size: 12px; }
-body.sidebar-main .iq-sidebar-logo { transform: translateX(-80px); }
 .mb0 { margin-bottom: 0; }
 .iq-sidebar-logo .logo-title { margin-bottom: 0; }
 .iq-sidebar-menu .iq-menu li a .iq-arrow-right { height: 0;}
@@ -20237,4 +20239,11 @@ body { font-family: 'Poppins', sans-serif;}
 
 @media (max-width: 991px) {
     body.sidebar-main .iq-sidebar-logo { transform: unset; }
+}
+
+/* This css apply only on 100% or more zoom */
+@media screen and (max-resolution: 1dppx) {
+    body.sidebar-main .iq-sidebar-logo {
+        transform: translateX(-80px);
+    }
 }

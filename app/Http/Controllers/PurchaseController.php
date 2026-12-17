@@ -732,20 +732,34 @@ class PurchaseController extends Controller
                 'parchase_ledger' => $request->parchase_ledger,
                 'date' => $purchaseDate,
                 'total' => $request->total,
+                'total_amount' => $request->total_amount,
+
+                // billing details
                 'excise_fee' => $request->excise_fee ?? 0,
                 'composition_vat' => $request->composition_vat ?? 0,
                 'surcharge_on_ca' => $request->surcharge_on_ca ?? 0,
                 'tcs' => $request->tcs ?? 0,
+                'vat' => $request->vat ?? 0,
+                'surcharge_on_vat' => $request->surcharge_on_vat ?? 0,
+                'blf' => $request->blf ?? 0,
+                'permit_fee' => $request->permit_fee ?? 0,
+
+                // license ledger
                 'aed_to_be_paid' => $request->aed_to_be_paid ?? 0,
                 'guarantee_fulfilled' => $request->guarantee_fulfilled ?? 0,
-                'total_amount' => $request->total_amount,
-                'vat' => $request->vat,
-                'surcharge_on_vat' => $request->surcharge_on_vat,
-                'blf' => $request->blf,
-                'permit_fee' => $request->permit_fee,
-                'rsgsm_purchase' => $request->rsgsm_purchase,
                 'loading_charges' => $request->loading_charges ?? 0,
-                'itp_value' => $request->itp_value,
+                'itp_value' => $request->itp_value ?? 0,
+
+                // excise fee box  (these were missing)
+                'permit_fee_excise' => $request->permit_fee_excise ?? 0,
+                'vend_fee_excise' => $request->vend_fee_excise ?? 0,
+                'composite_fee_excise' => $request->composite_fee_excise ?? 0,
+                'excise_total_amount' => $request->excise_total_amount ?? 0,
+
+                // cash purchase (other vendors)  (these were missing)
+                'case_purchase_per' => $request->case_purchase_per ?? 0,
+                'case_purchase_amt' => $request->case_purchase_amt ?? 0,
+
                 'updated_by' => Auth::id(),
             ]);
 
