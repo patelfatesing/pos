@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/@fortawesome/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/remixicon/fonts/remixicon.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/liquorhub-header.css') }}">
 
     <!-- Daterangepicker CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
@@ -41,18 +43,8 @@
     @include('layouts.flash-message')
 
     @auth
-        @if (auth()->user()->hasRole('cashier'))
-            @include('layouts.backend.cashierslidebar')
-        @elseif(auth()->user()->hasRole('warehouse'))
-            @include('layouts.backend.warehouseslidebar')
-        @elseif(auth()->user()->hasRole('admin'))
-            @include('layouts.backend.admin')
-        @else
-            @include('layouts.backend.slidebar')
-        @endif
+        @include('layouts.backend.liquorhub_header')
     @endauth
-
-    @include('layouts.backend.nav')
 
     <!-- Loader -->
     <div id="loading">

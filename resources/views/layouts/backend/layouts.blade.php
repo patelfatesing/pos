@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/@fortawesome/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/remixicon/fonts/remixicon.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/liquorhub-header.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <style>
@@ -33,18 +35,8 @@
     @include('layouts.flash-message')
 
     @auth
-        @if (auth()->user()->hasRole('cashier'))
-            @include('layouts.backend.cashierslidebar') <!-- Include header -->
-        @elseif(auth()->user()->hasRole('warehouse'))
-            @include('layouts.backend.warehouseslidebar') <!-- Include header -->
-        @elseif(auth()->user()->hasRole('admin'))
-            @include('layouts.backend.admin') <!-- Include header -->
-        @else
-            @include('layouts.backend.slidebar') <!-- Include header -->
-        @endif
+        @include('layouts.backend.liquorhub_header')
     @endauth
-
-    @include('layouts.backend.nav') <!-- Include header -->
     <!-- loader Start -->
     <div id="loading">
         <div id="loading-center">

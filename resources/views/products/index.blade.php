@@ -31,38 +31,39 @@
     <!-- Wrapper Start -->
     <div class="content-page">
         <div class="container-fluid">
-            <!-- Page Header -->
-            <div class="row align-items-center mb-2">
-                <div class="col-lg-12">
-                    <div class="card-header d-flex flex-wrap align-items-center justify-content-between">
-                        <div>
-                            <h4 class="mb-0">Product List</h4>
-                        </div>
-                        <div class="ml-auto">
-                            @if (auth()->user()->role_id == 1 || canCreate(auth()->user()->role_id, 'product-import'))
-                                <a href="{{ route('products.import') }}" class="btn btn-success pull-right add-list">
-                                    <i class="las la-file-import me-1"></i>Import Product
-                                </a>
-                            @endif
-                            @if (auth()->user()->role_id == 1 || canCreate(auth()->user()->role_id, 'product-create'))
-                                <a href="{{ route('products.create') }}" class="btn btn-success pull-right add-list ml-2">
-                                    <i class="las la-plus me-1"></i>Create New Product
-                                </a>
-                            @endif
-                        </div>
-                        <div class="col-md-3 pr-0">
-                            <div class="form-group mb-0">
-                                <select name="subCategorySearch" id="subCategorySearch" class="form-control">
-                                    <option value="">All</option>
-                                    @foreach ($subcategories as $id => $name)
-                                        <option value="{{ $name->id }}">{{ $name->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+            <!-- Modern LiquorHub Page Header -->
+            <section class="lh-page">
+                <div class="lh-crumb"><a href="{{ route('inventories.list') }}">Inventory</a> &nbsp;/&nbsp; Products</div>
+                <div class="lh-page-row">
+                    <h1>Products <span id="lhProductCount">{{ count($data ?? []) }} items</span></h1>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="lh-btn" onclick="window.location.reload();" title="Refresh">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                        @if (auth()->user()->role_id == 1 || canCreate(auth()->user()->role_id, 'product-import'))
+                            <a href="{{ route('products.import') }}" class="lh-btn">
+                                <i class="bi bi-upload"></i> Import
+                            </a>
+                        @endif
+                        <button type="button" class="lh-btn" id="lhExportBtn" onclick="if(window.exportDataTable){window.exportDataTable();}else{$('.buttons-excel, .buttons-csv').first().trigger('click');}">
+                            <i class="bi bi-download"></i> Export
+                        </button>
+                        @if (auth()->user()->role_id == 1 || canCreate(auth()->user()->role_id, 'product-create'))
+                            <a href="{{ route('products.create') }}" class="lh-btn lh-btn-primary">
+                                <i class="bi bi-plus-lg"></i> New Product
+                            </a>
+                        @endif
+                        <div style="min-width: 170px;">
+                            <select name="subCategorySearch" id="subCategorySearch" class="form-control" style="height: 36px; border-radius: 8px; font-size: 13.5px;">
+                                <option value="">All Subcategories</option>
+                                @foreach ($subcategories as $id => $name)
+                                    <option value="{{ $name->id }}">{{ $name->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- Table -->
             <div class="row">
