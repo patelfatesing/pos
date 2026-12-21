@@ -151,7 +151,7 @@ $categoryImages = [
                                         </div>
                                     </div>
                                     <div class="iq-progress-bar mt-2">
-                                        <span class="bg-danger iq-progress progress-1" data-percent="70"></span>
+                                        <span class="bg-danger iq-progress progress-1" data-percent="100"></span>
                                     </div>
                                 </div>
                             </div>
@@ -174,7 +174,7 @@ $categoryImages = [
                                         </div>
                                     </div>
                                     <div class="iq-progress-bar mt-2">
-                                        <span class="bg-success iq-progress progress-1" data-percent="75"></span>
+                                        <span class="bg-success iq-progress progress-1" data-percent="100"></span>
                                     </div>
                                 </div>
                             </div>
@@ -194,7 +194,7 @@ $categoryImages = [
                                 </div>
                             </div>
                             <div class="iq-progress-bar mt-2">
-                                <span class="orange-bg iq-progress progress-1" data-percent="75"></span>
+                                <span class="orange-bg iq-progress progress-1" data-percent="100"></span>
                             </div>
                         </div>
                     </div>
@@ -213,7 +213,7 @@ $categoryImages = [
                                 </div>
                             </div>
                             <div class="iq-progress-bar mt-2">
-                                <span class="sky-blue-gb iq-progress progress-1" data-percent="75"></span>
+                                <span class="sky-blue-gb iq-progress progress-1" data-percent="100"></span>
                             </div>
                         </div>
                     </div>
@@ -232,7 +232,7 @@ $categoryImages = [
                                 </div>
                             </div>
                             <div class="iq-progress-bar mt-2">
-                                <span class="sky-blue-gb iq-progress progress-1" data-percent="75"></span>
+                                <span class="sky-blue-gb iq-progress progress-1" data-percent="100"></span>
                             </div>
                         </div>
                     </div>
@@ -251,7 +251,7 @@ $categoryImages = [
                                 </div>
                             </div>
                             <div class="iq-progress-bar mt-2">
-                                <span class="sky-blue-gb iq-progress progress-1" data-percent="75"></span>
+                                <span class="sky-blue-gb iq-progress progress-1" data-percent="100"></span>
                             </div>
                         </div>
                     </div>

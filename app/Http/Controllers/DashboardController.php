@@ -24,8 +24,12 @@ class DashboardController extends Controller
 
     public function index(Request $request)
     {
-        $start_date = request('start_date');
-        $end_date = request('end_date');
+        $start_date = request('start_date', now()->startOfMonth()->format('Y-m-d'));
+        $end_date = request('end_date', now()->format('Y-m-d'));
+        if (!$start_date || !$end_date) {
+            $start_date = now()->startOfMonth()->format('Y-m-d');
+            $end_date = now()->format('Y-m-d');
+        }
         $start = Carbon::parse($start_date)->startOfDay();
         $end   = Carbon::parse($end_date)->endOfDay();
         $selectedFY = $request->query('fy');
@@ -40,30 +44,40 @@ class DashboardController extends Controller
         // Only admin users will reach this point
         $branch = Branch::where('is_deleted', 'no')->pluck('name', 'id');
 
-        $totals = Invoice::selectRaw('
+        $totalsQuery = Invoice::selectRaw('
                 SUM(total) as total_sales,
                 SUM(creditpay) as total_creditpay,
                 SUM(total_item_qty) as total_products,
                 COUNT(*) as invoice_count
             ')
-            ->whereNotIn('status', ['Hold', 'resumed', 'archived'])
-            ->first();
+            ->whereNotIn('status', ['Hold', 'resumed', 'archived']);
 
-        $totals_qty = Inventory::selectRaw('SUM(inventories.quantity) as total_quantity')
+        if ($start_date && $end_date) {
+            $totalsQuery->whereBetween('created_at', [$start, $end]);
+        }
+        $totals = $totalsQuery->first();
+
+        $totalsQtyQuery = Inventory::selectRaw('SUM(inventories.quantity) as total_quantity')
             ->join('products', 'products.id', '=', 'inventories.product_id')
-            ->where('products.is_deleted', 'no')
-            ->first();
+            ->where('products.is_deleted', 'no');
 
-        $invoice_count = $totals->invoice_count;
-        $totalQuantity = $totals_qty->total_quantity;
+        $inventorySummaryQuery = \DB::table('inventories')
+            ->join('products', 'inventories.product_id', '=', 'products.id')
+            ->selectRaw('SUM(products.cost_price * inventories.quantity) as total_cost_price');
+
+        if ($start_date && $end_date) {
+            $totalsQtyQuery->whereBetween('inventories.created_at', [$start, $end]);
+            $inventorySummaryQuery->whereBetween('inventories.created_at', [$start, $end]);
+        }
+
+        $totals_qty = $totalsQtyQuery->first();
+        $inventorySummary = $inventorySummaryQuery->first();
+
         $totalSales = $totals->total_sales;
         $total_creditpay = $totals->total_creditpay;
         $totalProducts = $totals->total_products;
-
-        $inventorySummary = \DB::table('inventories')
-            ->join('products', 'inventories.product_id', '=', 'products.id')
-            ->selectRaw('SUM(products.cost_price * inventories.quantity) as total_cost_price')
-            ->first();
+        $invoice_count = $totals->invoice_count;
+        $totalQuantity = $totals_qty->total_quantity;
 
         // If range <= 45 days -> daily; otherwise -> monthly (matches screenshot behaviour)
         $groupDaily = $start->diffInDays($end) <= 45;
