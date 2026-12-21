@@ -1,6 +1,3 @@
-/* ======================================================================
-   LiquorHub — Unified Header
-   ====================================================================== */
 
 :root {
     --lh-primary: #159b91;
@@ -521,6 +518,38 @@
 .lh-btn:hover { border-color: #b8c9dc; background: #f8fafc; color: var(--lh-text); }
 .lh-btn-primary { border-color: var(--lh-primary) !important; background: var(--lh-primary) !important; color: #fff !important; }
 .lh-btn-primary:hover { filter: brightness(.94); color: #fff !important; }
+
+/* Financial year picker */
+.lh-date-dropdown { width: 310px; }
+.lh-date-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+.lh-date-head .lh-dropdown-header { padding: 0; white-space: nowrap; }
+.lh-fy { position: relative; }
+.lh-fy-btn {
+    display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px;
+    border: 1px solid var(--lh-border); border-radius: 7px; background: #fff;
+    color: var(--lh-text-soft); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.lh-fy-btn:hover, .lh-fy.open .lh-fy-btn, .lh-fy-btn.selected {
+    border-color: var(--lh-primary); background: var(--lh-primary-soft); color: var(--lh-primary-dark);
+}
+.lh-fy-btn i { font-size: 10px; transition: transform .15s ease; }
+.lh-fy.open .lh-fy-btn i { transform: rotate(180deg); }
+.lh-fy-menu {
+    display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 10;
+    width: 190px; padding: 5px; border: 1px solid var(--lh-border); border-radius: 10px;
+    background: #fff; box-shadow: 0 12px 28px rgba(23,43,77,.18);
+}
+.lh-fy.open .lh-fy-menu { display: block; animation: lhFadeIn .14s ease-out; }
+.lh-fy-option {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    padding: 7px 10px; border: 0; border-radius: 7px; background: transparent;
+    color: var(--lh-text); text-align: left; cursor: pointer;
+}
+.lh-fy-option b { display: block; font-size: 13px; line-height: 1.3; }
+.lh-fy-option em { display: block; font-size: 10.5px; font-style: normal; color: var(--lh-muted); }
+.lh-fy-option:hover { background: #f3f7fb; }
+.lh-fy-option.active { background: var(--lh-primary-soft); color: var(--lh-primary-dark); }
+.lh-fy-btn:focus-visible, .lh-fy-option:focus-visible { outline: 2px solid var(--lh-primary); outline-offset: 1px; }
 
 @media (max-width: 1100px) {
     .lh-top { gap: 12px; padding-right: 16px; padding-left: 16px; }

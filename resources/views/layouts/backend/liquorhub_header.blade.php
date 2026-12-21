@@ -86,7 +86,37 @@
           <i class="bi bi-chevron-down lh-chevron-muted"></i>
         </div>
         <div class="lh-dropdown lh-date-dropdown" id="lhDateDropdown">
-          <div class="lh-dropdown-header">Quick Date Range</div>
+          <div class="lh-date-head">
+            <div class="lh-dropdown-header">Quick Date Range</div>
+            <div class="lh-fy" id="lhFyWrap">
+              <button type="button" class="lh-fy-btn" id="lhFyBtn" title="Select Financial Year">
+                <span>Financial Year</span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="lh-fy-menu" id="lhFyMenu">
+                @php
+                  $currentYear = now()->year;
+                  $currentMonth = now()->month;
+                  $currentFYStart = $currentMonth >= 4 ? $currentYear : $currentYear - 1;
+                  $financialYears = [];
+                  for ($i = 0; $i < 5; $i++) {
+                      $start = $currentFYStart - $i;
+                      $financialYears[] = $start . '-' . ($start + 1);
+                  }
+                @endphp
+                @foreach ($financialYears as $fy)
+                  <button type="button" class="lh-fy-option {{ request('date_label') == ('FY ' . $fy) ? 'active' : '' }}" data-fy="{{ $fy }}">
+                    <div>
+                      <b>FY {{ $fy }}</b>
+                    </div>
+                    @if(request('date_label') == ('FY ' . $fy))
+                      <i class="bi bi-check2 text-primary"></i>
+                    @endif
+                  </button>
+                @endforeach
+              </div>
+            </div>
+          </div>
           <div class="lh-date-presets-grid">
             <button type="button" class="lh-date-preset" data-preset="today">Today</button>
             <button type="button" class="lh-date-preset" data-preset="yesterday">Yesterday</button>
@@ -94,8 +124,6 @@
             <button type="button" class="lh-date-preset" data-preset="this_month">This Month</button>
             <button type="button" class="lh-date-preset" data-preset="last_month">Last Month</button>
             <button type="button" class="lh-date-preset" data-preset="current_year">Current Year</button>
-            <button type="button" class="lh-date-preset" data-preset="last_year">Last Year</button>
-            <button type="button" class="lh-date-preset" data-preset="financial_year">Financial Year</button>
           </div>
           <div class="lh-date-custom">
             <div class="lh-dropdown-header" style="padding: 8px 0 6px;">Custom Range</div>
@@ -152,8 +180,8 @@
         <div class="lh-user" id="lhUserBtn" title="Account profile & options">
           <img src="{{ asset('assets/images/user/1.png') }}" class="img-fluid rounded-circle" alt="user" />
           <div style="text-align: left; line-height: 1.2;">
-            <b>{{ $currentUser->name }}</b>
-            <small>{{ session('role_name') ?? 'System Administrator' }}</small>
+            <b>{{ ucfirst($currentUser->name) }}</b>
+            <small>{{ ucfirst(session('role_name') ?? 'System Administrator') }}</small>
           </div>
           <i class="bi bi-chevron-down lh-chevron-muted"></i>
         </div>
@@ -452,7 +480,7 @@
 (function() {
   // Positioning helper for all LiquorHub fixed dropdowns
   function closeAllDropdowns() {
-    document.querySelectorAll('.lh-nav-item.open, .lh-action-item.open, .lh-store-wrap.open, .lh-date-wrap.open, .lh-user-wrap.open')
+    document.querySelectorAll('.lh-nav-item.open, .lh-action-item.open, .lh-store-wrap.open, .lh-date-wrap.open, .lh-user-wrap.open, .lh-fy.open')
       .forEach(function(el) { el.classList.remove('open'); });
   }
 
@@ -533,7 +561,8 @@
   }
 
   function applyDateRange(start, end, label) {
-    var url = new URL(window.location.href);
+    var dashboardUrl = "{{ $currentStoreId ? route('dashboard.store', ['store' => $currentStoreId]) : route('dashboard') }}";
+    var url = new URL(dashboardUrl, window.location.origin);
     url.searchParams.set('start_date', start);
     url.searchParams.set('end_date', end);
     url.searchParams.set('date_label', label);
@@ -561,16 +590,33 @@
       } else if (preset === 'current_year') {
         start = new Date(today.getFullYear(), 0, 1);
         end = new Date(today.getFullYear(), 11, 31);
-      } else if (preset === 'last_year') {
-        start = new Date(today.getFullYear() - 1, 0, 1);
-        end = new Date(today.getFullYear() - 1, 11, 31);
-      } else if (preset === 'financial_year') {
-        var fyStartYear = today.getMonth() >= 3 ? today.getFullYear() : today.getFullYear() - 1;
-        start = new Date(fyStartYear, 3, 1);       // 1 April
-        end = new Date(fyStartYear + 1, 2, 31);    // 31 March
-        label = 'FY ' + fyStartYear + '-' + String(fyStartYear + 1).slice(-2);
       }
 
+      applyDateRange(formatDateYMD(start), formatDateYMD(end), label);
+    });
+  });
+
+  // Financial Year dropdown toggle
+  var fyWrap = document.getElementById('lhFyWrap');
+  var fyBtn = document.getElementById('lhFyBtn');
+  if (fyWrap && fyBtn) {
+    fyBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      fyWrap.classList.toggle('open');
+    });
+  }
+
+  // Handle FY option selection
+  document.querySelectorAll('.lh-fy-option').forEach(function(opt) {
+    opt.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var fy = this.getAttribute('data-fy'); // e.g. "2026-2027"
+      var parts = fy.split('-');
+      var startYear = parseInt(parts[0]);
+      var endYear = parseInt(parts[1]);
+      var start = new Date(startYear, 3, 1);    // April 1
+      var end = new Date(endYear, 2, 31);       // March 31
+      var label = 'FY ' + fy;
       applyDateRange(formatDateYMD(start), formatDateYMD(end), label);
     });
   });
@@ -622,6 +668,11 @@
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.lh-dropdown')) {
       closeAllDropdowns();
+    } else {
+      if (!e.target.closest('.lh-fy')) {
+        var fyW = document.getElementById('lhFyWrap');
+        if (fyW) fyW.classList.remove('open');
+      }
     }
   });
 
