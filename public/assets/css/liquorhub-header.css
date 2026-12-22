@@ -103,11 +103,11 @@
 }
 
 .brand-liquor {
-    color: #00a8ff;
+    color: #edffd7;
 }
 
 .logo-title .hub_ic {
-    color: #ff7f32;
+    color: #e6b755;
     font-size: inherit;
     font-weight: 800;
     margin: 0;
@@ -229,6 +229,7 @@
     user-select: none;
     transition: .15s ease;
     letter-spacing: 1px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .lh-box-text {
     flex: 1;
