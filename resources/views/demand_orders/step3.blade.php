@@ -47,40 +47,44 @@
                                         <div class="form-card text-left">
                                             <div class="row">
                                                 <div class="col-7">
-                                                    <h3 class="mb-4">Final Select:</h3>
+                                                    <h3 class="mb-3">Final Select:</h3>
                                                 </div>
                                                 <div class="col-5">
                                                     <h2 class="steps">Step 3 - 4</h2>
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label for="notes" class="form-label">Notes</label>
-                                                    <textarea name="notes" class="form-control"></textarea>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="product_select">Product</label>
+                                                        <select name="product_select" id="product_select" class="form-control">
+                                                            <option value="">-- Select Product --</option>
+                                                            @foreach ($products as $product)
+                                                                <option value="{{ $product['id'] }}">
+                                                                    {{ $product['name'] }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('product_select')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                </div>
 
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="notes" class="form-label">Notes</label>
+                                                        <textarea name="notes" class="form-control"></textarea>
+
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label for="product_select">Product</label>
-                                                    <select name="product_select" id="product_select" class="form-control">
-                                                        <option value="">-- Select Product --</option>
-                                                        @foreach ($products as $product)
-                                                            <option value="{{ $product['id'] }}">
-                                                                {{ $product['name'] }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                    @error('product_select')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
-                                            </div>
+                                            
                                             <div class="table-responsive mb-3">
                                                 <table class="table table-bordered" id="product_table">
                                                     <thead class="table-light">
-                                                        <tr>
+                                                        <tr class="text-center">
                                                             <th>Sr No</th>
                                                             <th style="min-width: 220px; width: 35%;">Product Name</th>
                                                             <th>MRP Rate</th>
@@ -110,7 +114,7 @@
                                                                     class="form-control"
                                                                     value="{{ $product['size'] ?? '' }}">
 
-                                                                <td style="min-width: 220px; width: 35%;">
+                                                                <td style="min-width: 300px; width: 50%;">
                                                                     <input type="text"
                                                                         name="products[{{ @$srNo }}][brand_name]"
                                                                         class="form-control"

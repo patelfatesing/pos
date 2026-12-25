@@ -48,7 +48,7 @@
                                         <div class="form-card text-left">
                                             <div class="row">
                                                 <div class="col-7">
-                                                    <h3 class="mb-4">Prediction:</h3>
+                                                    <h3 class="mb-3">Prediction:</h3>
                                                 </div>
                                                 <div class="col-5">
                                                     <h2 class="steps">Step 2 - 4</h2>
@@ -68,8 +68,6 @@
                                                             </th>
                                                             <th class="text-left text-sm font-medium text-gray-700">Category
                                                             </th>
-                                                            <th class="text-left text-sm font-medium text-gray-700">Sub
-                                                                Category</th>
                                                             <th class="text-left text-sm font-medium text-gray-700">Size
                                                             </th>
                                                             <th class="text-right text-sm font-medium text-gray-700">Current
@@ -115,8 +113,6 @@
                                                                     {{ $key + 1 }}</td>
                                                                 <td class="px-4 py-2 text-sm text-gray-800">
                                                                     {{ $p['name'] }}</td>
-                                                                <td class="px-4 py-2 text-sm text-gray-800">
-                                                                    {{ $p['category_name'] }}</td>
                                                                 <td class="px-4 py-2 text-sm text-gray-800">
                                                                     {{ $p['subcategory_name'] }}</td>
                                                                 <td class="px-4 py-2 text-sm text-gray-800">

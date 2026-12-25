@@ -3,6 +3,11 @@
     .form-group {
         margin-bottom: 0rem !important;
     }
+    .table-center th,
+    .table-center td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
 </style>
 @section('page-content')
     <!-- Wrapper Start -->
@@ -21,27 +26,30 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="card">
-                           
+
                             <div class="card-body">
                                 <div class="card-body">
                                     <div class="table-responsive">
-                                        <table class="table table-bordered">
+                                        <table class="table table-bordered table-center text-center">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th>Sr No</th>
                                                     <th>Product Name</th>
-                                                    <th>Quantity</th>
+                                                    <th>Total Qty</th>
                                                     {{-- <th>Barcode</th> --}}
                                                     <th>MRP</th>
                                                     <th>Cost</th>
-                                                    <th>Totol Cost</th>
+                                                    <th>Total Cost</th>
                                                     <th>Delivery Status</th>
                                                     <th>Delivery Quantity</th>
                                                     <th>Created At</th>
-
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                                @php
+                                                    $totalQty = 0;
+                                                    $totalCost = 0;
+                                                @endphp
                                                 @forelse ($demandOrderProducts as $key => $product)
                                                     <tr>
                                                         <td>{{ $key + 1 }}</td>
@@ -54,14 +62,29 @@
                                                         <td>{{ ucfirst($product->delivery_status) }}</td>
                                                         <td>{{ $product->delivery_quantity }}</td>
                                                         <td>{{ $product->created_at }}</td>
-
                                                     </tr>
+                                                    @php
+                                                        $totalQty += $product->quantity;
+                                                        $totalCost += $product->sell_price;
+                                                    @endphp
                                                 @empty
                                                     <tr>
-                                                        <td colspan="12" class="text-center">No products found.</td>
+                                                        <td colspan="9" class="text-center">No products found.</td>
                                                     </tr>
                                                 @endforelse
                                             </tbody>
+
+                                            @if ($demandOrderProducts->count() > 0)
+                                                <tfoot>
+                                                    <tr class="font-weight-bold table-light">
+                                                        <td colspan="2" class="text-right">Total</td>
+                                                        <td>{{ $totalQty }}</td>
+                                                        <td colspan="2"></td>
+                                                        <td>{{ number_format($totalCost, 2) }}</td>
+                                                        <td colspan="3"></td>
+                                                    </tr>
+                                                </tfoot>
+                                            @endif
                                         </table>
                                         @if ($demandOrderProducts->hasPages())
                                             <div class="d-flex justify-content-center mt-3">
@@ -78,5 +101,6 @@
                 </div>
             </div>
         </div>
-        <!-- Wrapper End -->
-    @endsection
+    </div>
+    <!-- Wrapper End -->
+@endsection

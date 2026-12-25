@@ -4,33 +4,79 @@
     <meta charset="UTF-8">
     <title>Demand Order Details</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 14px;
-            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.2;
+            color: #222;
             margin: 20px;
         }
 
-        h2 {
-            text-align: center;
-            font-size: 22px;
-            margin-bottom: 20px;
-            color: #222;
+        /* ===== Generated-on line (same as File 1) ===== */
+        .generated-on {
+            font-size: 12px;
+            text-align: right;
+            color: #333;
+            padding-bottom: 4px;
         }
 
-        table {
+        /* ===== Top header (same as File 1) ===== */
+        .top-header {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .top-header td {
+            vertical-align: top;
+            padding: 0;
+            border: none;
+        }
+
+        .shop-name {
+            font-size: 23px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .shop-sub {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: underline;
+            margin-top: 2px;
+            margin-bottom: 10px;
+        }
+
+        .report-bar {
+            background: #bfbfbf;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 5px 0;
+            margin: 6px 0 9px 0;
+        }
+
+        /* ===== Tables ===== */
+        .header-table, .product-table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
 
-        th, td {
+        .header-table th, .header-table td,
+        .product-table th, .product-table td {
             padding: 8px 10px;
             border: 1px solid #999;
             text-align: left;
+            font-size: 13px;
         }
 
-        thead {
+        .product-table thead {
             background-color: #f0f0f0;
         }
 
@@ -47,18 +93,28 @@
         .section-title {
             font-weight: bold;
             margin: 20px 0 10px;
-            font-size: 16px;
+            font-size: 14px;
         }
-
     </style>
 </head>
 <body>
 
-<h2 class="mb-0">
-    Demand Order Details
-    <span class="h6 text-muted ms-2" style="">{{ now()->format('d-m-Y H:i') }}</span>
-</h2>
+    {{-- ===== Generated-on line ===== --}}
+    <div class="generated-on">Generated On {{ now()->format('d-m-Y H:i:s') }}</div>
 
+    {{-- ===== Header (same as File 1) ===== --}}
+    <table class="top-header">
+        <tr>
+            <td style="width:100%; text-align:center;">
+                <div class="shop-name">LIQUOR HUB</div>
+                @if(!empty($branch_name))
+                    <div class="shop-sub">{{ $branch_name }}</div>
+                @endif
+            </td>
+        </tr>
+    </table>
+
+    <div class="report-bar">Demand Order Details</div>
 
     {{-- Shop & Order Info Table --}}
     <table class="header-table">
@@ -76,7 +132,7 @@
         </tr>
         <tr>
             <th>Total Demand products</th>
-            <td >
+            <td>
                 {{ count($data['products']) }} 
             </td>
         </tr>
@@ -89,19 +145,22 @@
     @endif
 
     {{-- Product Table --}}
-    <table>
+    <table class="product-table">
         <thead>
             <tr>
                 <th>#</th>
                 <th>Product Name</th>
-                <th>MRP </th>
+                <th>MRP</th>
                 <th>Quantity</th>
-                <th>Cost price	 </th>
-                <th>Amount </th>
+                <th>Cost price</th>
+                <th>Amount</th>
             </tr>
         </thead>
         <tbody>
-            @php $totalAmount = 0; @endphp
+            @php 
+                $totalAmount = 0; 
+                $totalQty = 0;
+            @endphp
             @foreach ($data['products'] as $key => $product)
                 @if(is_numeric($key))
                     <tr>
@@ -112,11 +171,16 @@
                         <td>{{ number_format($product['rate'], 2) }}</td>
                         <td>{{ number_format($product['amount'], 2) }}</td>
                     </tr>
-                    @php $totalAmount += $product['amount']; @endphp
+                    @php 
+                        $totalAmount += $product['amount']; 
+                        $totalQty += $product['qnt'];
+                    @endphp
                 @endif
             @endforeach
             <tr class="total-row">
-                <td colspan="5" style="text-align: right;">Total Amount </td>
+                <td colspan="3" style="text-align: right;">Total Quantity</td>
+                <td>{{ $totalQty }}</td>
+                <td style="text-align: right;">Total Amount</td>
                 <td>{{ number_format($totalAmount, 2) }}</td>
             </tr>
         </tbody>

@@ -21,16 +21,15 @@
                     <div class="table-responsive rounded">
                         <table class="table table-striped table-bordered nowrap" id="demand_order_tbl" style="width:100%;">
                             <thead class="bg-white">
-                                <tr class="ligth ligth-data">
-                                    <th>Sr No</th>
-                                    <th>Vendor</th>
-                                    <th>Purchase Date</th>
-                                    <th>Shipping Date</th>
-                                    <th>Total Quantity</th>
-                                    <th>Total Cost Price</th>
-                                    <th>Category</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
+                                <tr class="ligth ligth-data text-center">
+                                    <th class="text-center">Sr No</th>
+                                    <th class="text-center">Vendor</th>
+                                    <th class="text-center">Purchase Date</th>
+                                    <th class="text-center">Shipping Date</th>
+                                    <th class="text-center">Total Quantity</th>
+                                    <th class="text-center">Total Cost Price</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -106,39 +105,46 @@
                         }
                     },
                     {
-                        data: 'vendor'
+                        data: 'vendor',
+                        className: 'text-center',
                     },
                     {
-                        data: 'purchase_date'
+                        data: 'purchase_date',
+                        className: 'text-center',
                     },
                     {
-                        data: 'shipping_date'
+                        data: 'shipping_date',
+                        className: 'text-center',
                     },
                     {
-                        data: 'total_quantity'
+                        data: 'total_quantity',
+                        className: 'text-center',
                     },
                     {
-                        data: 'total_sell_price'
+                        data: 'total_sell_price',
+                        className: 'text-center',
                     },
                     {
-                        data: 'sub_category'
-                    },
-                    {
-                        data: 'status'
+                        data: 'status',
+                        className: 'text-center',
                     },
                     {
                         data: 'action',
                         orderable: false,
-                        searchable: false
+                        searchable: false,
+                        className: 'text-center',
+                        render: function(data, type, row) {
+                            return '<div class="d-flex justify-content-center align-items-center" style="gap: 6px;">' + data + '</div>';
+                        }
                     }
                 ],
                 aoColumnDefs: [{
                     bSortable: false,
-                    aTargets: [4, 5, 6, 7] // make "action" column unsortable
+                    aTargets: [4, 5, 6]
                 }],
                 order: [
                     [3, 'desc']
-                ], // Sort by status DESC by default
+                ],
 
                 buttons: [{
                     extend: 'collection',
@@ -162,7 +168,7 @@
                             pageSize: 'A4',
 
                             exportOptions: {
-                                columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                                columns: [0, 1, 2, 3, 4, 5, 6]
                             },
 
                             customize: function(doc) {
@@ -174,9 +180,7 @@
                                 doc.content[0].alignment = 'center';
 
                                 // MAKE TABLE WIDTH FULL PAGE
-                                doc.content[0].table.widths = ['auto', '*', '*', '*', '*',
-                                    '*', '*', '*'
-                                ];
+                                doc.content[0].table.widths = ['auto', '*', '*', '*', '*', '*', '*'];
 
                                 doc.styles.tableHeader.alignment = 'center';
 
@@ -190,7 +194,6 @@
                                     tableBody[i][4].alignment = 'center';
                                     tableBody[i][5].alignment = 'center';
                                     tableBody[i][6].alignment = 'center';
-                                    tableBody[i][7].alignment = 'center';
                                 }
 
                                 // HEADER
@@ -253,8 +256,8 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        type: "POST", // "method" also works
-                        url: "{{ url('demand-order/delete') }}", // Ensure correct Laravel URL
+                        type: "POST",
+                        url: "{{ url('demand-order/delete') }}",
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },

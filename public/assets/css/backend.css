@@ -15139,7 +15139,7 @@ table.dataTable.no-footer {
   text-align: right; }
 
 #top-tab-list {
-  margin: 0 -10px 60px;
+  margin: 0 -10px 10px;
   overflow: hidden;
   color: #676E8A; }
   #top-tab-list .active {

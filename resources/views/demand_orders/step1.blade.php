@@ -47,7 +47,7 @@
                                         <div class="form-card text-left">
                                             <div class="row">
                                                 <div class="col-7">
-                                                    <h3 class="mb-4">Search Details:</h3>
+                                                    <h3 class="mb-3">Search Details:</h3>
                                                 </div>
                                                 <div class="col-5">
                                                     <h2 class="steps">Step 1 - 4</h2>
@@ -106,18 +106,20 @@
                                                         @enderror
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <label for="purchase_date" class="form-label">Date</label>
-                                                    <input type="date" class="form-control" id="purchase_date"
-                                                        name="purchase_date" required value="{{ old('purchase_date') }}">
-                                                    @error('purchase_date')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
+
                                                 @php
                                                     $today = date('Y-m-d');
                                                     $maxDate = date('Y-m-d', strtotime('+3 months'));
                                                 @endphp
+                                                
+                                                <div class="col-md-4">
+                                                    <label for="purchase_date" class="form-label">Date</label>
+                                                    <input type="date" class="form-control" id="purchase_date"
+                                                        name="purchase_date" min="{{ $today }}" required value="{{ old('purchase_date') }}">
+                                                    @error('purchase_date')
+                                                        <span class="text-danger">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
 
                                                 <div class="col-md-4">
                                                     <div class="form-group">
