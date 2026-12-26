@@ -449,6 +449,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/create-pre', [DemandOrderController::class, 'createPrediction'])->name('create.pre');
         Route::get('/view/{id}', [DemandOrderController::class, 'view'])->name('view');
         Route::post('/delete', [DemandOrderController::class, 'delete'])->name('delete');
+        Route::get('/complete', [DemandOrderController::class, 'complete'])->name('complete');
     });
 
     // Product Import Routes

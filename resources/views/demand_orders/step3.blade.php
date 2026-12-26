@@ -1,6 +1,24 @@
 @extends('layouts.backend.layouts')
 
 @section('page-content')
+<link href="{{ asset('assets/css/select2.min.css') }}" rel="stylesheet" />
+<style>
+    .select2-container { width: 100% !important; }
+    .select2-container .select2-selection--single { height: 38px !important; border: 1px solid #ced4da; border-radius: 4px; }
+    .select2-container .select2-selection--single .select2-selection__rendered {
+        line-height: 36px !important; padding-left: 10px; padding-right: 45px; font-size: 13px !important;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .select2-container .select2-selection--single .select2-selection__arrow { height: 36px !important; right: 6px; pointer-events: none; }
+    .select2-container .select2-selection--single .select2-selection__clear {
+        position: absolute; right: 28px; top: 50%; transform: translateY(-50%); z-index: 10; cursor: pointer; pointer-events: auto;
+    }
+    .select2-container--open { z-index: 99999 !important; }
+    .select2-dropdown { z-index: 99999 !important; background-color: #fff !important; }
+    .select2-results, .select2-results__options, .select2-search--dropdown { background-color: #fff !important; }
+    .select2-results__option { font-size: 13px !important; padding: 1px 8px !important; white-space: nowrap; }
+</style>
+
     <!-- Wrapper Start -->
     <div class="wrapper">
 
@@ -59,7 +77,7 @@
                                                     <div class="form-group">
                                                         <label for="product_select">Product</label>
                                                         <select name="product_select" id="product_select" class="form-control">
-                                                            <option value="">-- Select Product --</option>
+                                                            <option value="">Select Product</option>
                                                             @foreach ($products as $product)
                                                                 <option value="{{ $product['id'] }}">
                                                                     {{ $product['name'] }}
@@ -177,15 +195,26 @@
 @endsection
 
 <script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
+<script src="{{ asset('assets/js/select2.min.js') }}"></script>
 <script>
     $(document).ready(function() {
+        if ($('#product_select').length && $.fn.select2) {
+            $('#product_select').select2({
+                placeholder: 'Select Product',
+                allowClear: true,
+                width: '100%'
+            });
+        }
 
         let srNo = 1;
 
         // Pre-fill product fields on select
         $('#product_select').change(function() {
-            const data = $(this).val();
             const product_id = $(this).val();
+            if (!product_id) {
+                resetFields();
+                return;
+            }
             $.ajax({
                 url: "{{ url('/vendor/get-product-details/') }}/" + product_id,
                 type: "GET",
@@ -199,6 +228,9 @@
                     $('#qty').val(1);
                     updateAmount();
                     addProduct(data);
+
+                    $('#product_select').select2('close');
+                    $('#product_select').val(null).trigger('change.select2');
 
                 },
                 error: function() {

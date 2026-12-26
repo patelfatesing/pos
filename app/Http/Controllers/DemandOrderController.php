@@ -850,4 +850,9 @@ class DemandOrderController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Demand order deleted successfully.']);
     }
+
+    public function complete()
+    {
+        return redirect()->route('demand-order.list')->with('success', 'Demand Order completed successfully!');
+    }
 }
