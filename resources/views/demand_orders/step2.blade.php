@@ -46,14 +46,30 @@
 
                                     <fieldset>
                                         <div class="form-card text-left">
-                                            <div class="row">
-                                                <div class="col-7">
-                                                    <h3 class="mb-3">Prediction:</h3>
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 w-100">
+                                                <div class="d-flex align-items-center flex-wrap" style="gap: 12px;">
+                                                    <h3 class="mb-0" style="color: #1e293b; font-weight: 600;">Prediction:</h3>
+                                                    <div class="d-inline-flex align-items-center rounded px-3 py-1"
+                                                        style="background-color: #f0f9ff; border: 1px solid #bae6fd; font-size: 13px;">
+                                                        <i class="ri-bar-chart-line mr-1" style="color: #0284c7;"></i>
+                                                        <span class="mr-2" style="color: #475569; font-weight: 500;">Average Sale:</span>
+                                                        <span class="badge mb-0"
+                                                            style="background-color: #0284c7; color: #ffffff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px;">
+                                                            {{ $avgSaleLabel ?? 'N/A' }}
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="col-5">
-                                                    <h2 class="steps">Step 2 - 4</h2>
+                                                <div>
+                                                    <h2 class="steps mb-0">Step 2 - 4</h2>
                                                 </div>
                                             </div>
+
+                                            <div class="table-responsive w-100">
+                                                <table class="table table-bordered mb-0">
+                                                    
+                                                </table>
+                                            </div>
+                                            
                                             <div class="row">
                                                 <table class="table table-bordered">
                                                     <thead class="bg-gray-50">

@@ -1,6 +1,163 @@
 @extends('layouts.backend.layouts')
 
 @section('page-content')
+<link href="{{ asset('assets/css/select2.min.css') }}" rel="stylesheet" />
+<style>
+    .select2-container { width: 100% !important; }
+    .select2-container--open { z-index: 99999 !important; }
+
+    .select2-container .select2-selection--multiple {
+        min-height: 38px !important;
+        height: auto !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 6px !important;
+        padding: 2px 8px !important;
+        background-color: #ffffff !important;
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .select2-container--open .select2-selection--multiple,
+    .select2-container--focus .select2-selection--multiple {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+        outline: none !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 5px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: 32px !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        display: inline-flex !important;
+        align-items: center !important;
+        background-color: #eff6ff !important;
+        border: 1px solid #bfdbfe !important;
+        color: #1e40af !important;
+        border-radius: 5px !important;
+        padding: 2px 8px 2px 6px !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        line-height: 1.8 !important;
+        transition: all 0.15s ease;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice:hover {
+        background-color: #dbeafe !important;
+        border-color: #93c5fd !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        border: none !important;
+        background: transparent !important;
+        color: #64748b !important;
+        font-size: 20px !important;
+        font-weight: bold !important;
+        padding: 0 4px 0 0 !important;
+        margin: 0 4px 0 0 !important;
+        border-right: 1px solid #bfdbfe !important;
+        line-height: 1 !important;
+        position: static !important;
+        cursor: pointer !important;
+        transition: color 0.15s ease;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+        color: #0f172a !important;
+        background: transparent !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__clear {
+        color: #94a3b8 !important;
+        font-size: 16px !important;
+        margin-right: 4px !important;
+        margin-top: 0 !important;
+        line-height: 1 !important;
+        font-weight: normal !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__clear:hover {
+        color: #334155 !important;
+    }
+
+    .select2-container--default .select2-search--inline {
+        display: flex !important;
+        align-items: center !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+    }
+
+    .select2-container--default .select2-search--inline .select2-search__field {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        font-size: 13px !important;
+        color: #334155 !important;
+        vertical-align: middle !important;
+    }
+
+    .select2-dropdown {
+        z-index: 99999 !important;
+        background-color: #fff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1) !important;
+        margin-top: 4px !important;
+        overflow: hidden !important;
+    }
+
+    .select2-results, .select2-results__options, .select2-search--dropdown { background-color: #fff !important; }
+
+    .select2-results__option {
+        font-size: 13px !important;
+        padding: 4px 10px !important;
+        line-height: 1.8 !important;
+        color: #334155 !important;
+    }
+
+    .select2-results__option .select2-custom-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .select2-results__option .select2-custom-checkbox::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 3px;
+        background-color: #fff;
+        flex-shrink: 0;
+        transition: all 0.15s ease;
+    }
+
+    .select2-results__option.is-checked .select2-custom-checkbox::before {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        content: "✓";
+        color: #fff;
+        font-size: 10px;
+        font-weight: bold;
+        line-height: 11px;
+        text-align: center;
+    }
+</style>
     <!-- Wrapper Start -->
     <div class="wrapper">
 
@@ -33,7 +190,7 @@
                                         </li>
                                         <li id="payment">
                                             <a href="javascript:void();">
-                                                <i class="ri-file-text-line	"></i><span>Final Select</span>
+                                                <i class="ri-file-text-line"></i><span>Final Select</span>
                                             </a>
                                         </li>
                                         <li id="confirm">
@@ -54,7 +211,7 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-md-4">
+                                                <div class="col-md-6">
                                                     <label for="vendor_id">Vendor Name</label>
                                                     <select name="vendor_id" id="vendor_id" class="form-control">
                                                         <option value="">-- Select Party --</option>
@@ -71,35 +228,20 @@
                                                     @enderror
                                                 </div>
 
-                                                <div class="col-md-4">
+                                                <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label>Category *</label>
-                                                        <select name="category_id" id="category_id"
-                                                            class="selectpicker form-control" data-style="py-0">
-                                                            <option value="">All Categories</option>
-                                                            @foreach ($categories as $category)
-                                                                <option value="{{ $category->id }}"
-                                                                    {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                                                    {{ $category->name }}
+                                                        <label>Categories</label>
+                                                        <select id="sub_category_ids" name="subcategory_id[]"
+                                                            class="form-control" multiple>
+                                                            <option value="all" {{ collect(old('subcategory_id', session('demand_orders.step1.subcategory_id', [])))->contains('all') ? 'selected' : '' }}>
+                                                                All Categories
+                                                            </option>
+                                                            @foreach ($subCategories as $subCategory)
+                                                                <option value="{{ $subCategory->id }}"
+                                                                    {{ collect(old('subcategory_id', session('demand_orders.step1.subcategory_id', [])))->contains($subCategory->id) ? 'selected' : '' }}>
+                                                                    {{ $subCategory->name }}
                                                                 </option>
                                                             @endforeach
-                                                        </select>
-                                                        @error('category_id')
-                                                            <span class="text-danger">{{ $message }}</span>
-                                                        @enderror
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-4">
-                                                    <div class="form-group">
-                                                        <label>Sub Category *</label>
-                                                        <select id="sub_category_ids" name="subcategory_id"
-                                                            class="form-control" data-style="py-0">
-                                                            <option value="">All Sub Categories</option>
-                                                            @if (old('subcategory_id'))
-                                                                <option value="{{ old('subcategory_id') }}" selected>
-                                                                    {{ old('subcategory_id') }}</option>
-                                                            @endif
                                                         </select>
                                                         @error('subcategory_id')
                                                             <span class="text-danger">{{ $message }}</span>
@@ -133,18 +275,10 @@
                                                     </div>
                                                 </div>
 
-                                                {{-- <div class="col-md-4"></div> --}}
-                                                {{-- <div class="col-md-4">
-                                                    <div class="form-group">
-                                                        <label for="notes" class="form-label">Notes</label>
-                                                        <textarea name="notes" class="form-control"></textarea>
-
-                                                    </div>
-                                                </div> --}}
                                                 <div class="col-md-4">
                                                     <div class="form-group">
                                                         <label for="avg_sales">Average Sale</label>
-                                                        <select name="avg_sales"  id="avg_sales" class="form-control">
+                                                        <select name="avg_sales" id="avg_sales" class="form-control">
                                                             <option value="">-- Select Average Sale --</option>
                                                             <option value="7" {{ old('avg_sales') == 7 ? 'selected' : '' }}>Last week</option>
                                                             <option value="14" {{ old('avg_sales') == 14 ? 'selected' : '' }}>Last 2 week</option>
@@ -189,32 +323,27 @@
             </div>
         </div>
     </div>
-
-
     <!-- Wrapper End -->
 @endsection
 
 <script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
+<script src="{{ asset('assets/js/select2.min.js') }}"></script>
 <script>
     $(document).ready(function() {
-        $(document).ready(function() {
-            $('#avg_sales').on('change', function() {
-                if ($(this).val() === '0') {
-                    $('.custom-date-range').removeClass('d-none');
-                    $('.custom-date-range input').prop('disabled', false);
-                } else {
-                    $('.custom-date-range').addClass('d-none');
-                    $('.custom-date-range input').prop('disabled', true);
-                }
-            });
-
-            // Initial check (in case of old value retained on edit)
-            if ($('#avg_sales').val() !== '0') {
+        $('#avg_sales').on('change', function() {
+            if ($(this).val() === '0') {
+                $('.custom-date-range').removeClass('d-none');
+                $('.custom-date-range input').prop('disabled', false);
+            } else {
+                $('.custom-date-range').addClass('d-none');
                 $('.custom-date-range input').prop('disabled', true);
             }
         });
-    });
-    $(document).ready(function() {
+
+        // Initial check (in case of old value retained on edit)
+        if ($('#avg_sales').val() !== '0') {
+            $('.custom-date-range input').prop('disabled', true);
+        }
 
         let srNo = 1;
 
@@ -224,19 +353,15 @@
         });
 
         function updateAmount() {
-
             const rate = parseFloat($('#rate').val()) || 0;
             const qty = parseInt($('#qty').val()) || 0;
-            const get_total = (rate * qty);
             $('#amount').val((rate * qty).toFixed(2));
         }
-
 
         // Remove row
         $(document).on('click', '.remove', function() {
             $(this).closest('tr').remove();
 
-            // Recalculate total after row removal
             let newTotal = 0;
             $('input[name*="[amount]"]').each(function() {
                 newTotal += parseFloat($(this).val()) || 0;
@@ -263,34 +388,14 @@
             const $input = $(this);
             const $row = $(this).closest('tr');
 
-            let am = parseFloat($row.find('input[name*="[amount]"]').val()) || 0;
             const qty = parseFloat($row.find('input[name*="[qnt]"]').val()) || 0;
             const rate = parseFloat($row.find('input[name*="[rate]"]').val()) || 0;
 
             const amount = (qty * rate).toFixed(2);
             $row.find('input[name*="[amount]"]').val(amount);
-            const prevQty = parseFloat($input.data('prev')) || 0;
             const newQty = parseFloat($input.val()) || 0;
-
-            const amountInput = $row.find('input[name*="[amount]"]');
-
-            // const newAmount = (newQty * rate).toFixed(2);
-            // amountInput.val(newAmount);
-
-            // Compare
-            if (newQty > prevQty) {
-                // console.log(`Quantity increas
-                // ed from ${prevQty} to ${newQty}`);
-            } else if (newQty < prevQty) {
-                // console.log(`Quantity decreased from ${prevQty} to ${newQty}`);
-            } else {
-                // console.log(`Quantity unchanged`);
-            }
-
-            // Update the prev value
             $input.data('prev', newQty);
 
-            // Recalculate total
             let total = 0;
             $('input[name*="[amount]"]').each(function() {
                 total += parseFloat($(this).val()) || 0;
@@ -320,9 +425,7 @@
             $('.total_amount').text(grandTotal.toFixed(2));
         }
 
-        function calculation(total, excise_fee, composition_vat, surcharge_on_ca, tcs, aed_to_be_paid,
-            total_amount) {
-
+        function calculation(total, excise_fee, composition_vat, surcharge_on_ca, tcs, aed_to_be_paid, total_amount) {
             $('#total').text((total).toFixed(2));
             $("#total_amount").text('Rs. ' + total_amount);
 
@@ -341,39 +444,97 @@
             $('.total_val').val(total.toFixed(2));
             $('.total_amount').val(total.toFixed(2));
         }
-    });
-</script>
-<script>
-    $(document).ready(function() {
-        $('#category_id').on('change', function() {
 
-            var categoryId = $(this).val();
-            if (categoryId) {
-                $.ajax({
-                    url: "{{ url('/products/subcategory') }}/" + categoryId,
-                    type: "GET",
-                    dataType: "json",
-                    success: function(data) {
-                        $('#sub_category_ids').empty();
-                        $('#sub_category_ids').append(
-                            '<option value="" disabled selected>Select Sub Category</option>'
-                        );
-                        $.each(data, function(key, value) {
-                            $("#fate").text(value.name);
-                            $('#sub_category_ids').append('<option value="' + value
-                                .id + '">' + value.name + '</option>');
-                        });
-                    },
-                    error: function() {
-                        alert('Failed to fetch subcategories. Please try again.');
+        const $subCatSelect = $('#sub_category_ids');
+
+        if ($subCatSelect.length && $.fn.select2) {
+            function formatOption(option) {
+                if (!option.id) return option.text;
+                return $('<span class="select2-custom-checkbox"></span>').text(option.text);
+            }
+
+            $subCatSelect.select2({
+                placeholder: 'Select Sub Categories',
+                allowClear: true,
+                closeOnSelect: false,
+                width: '100%',
+                templateResult: formatOption
+            });
+
+            function getAllRealValues() {
+                let vals = [];
+                $subCatSelect.find('option').each(function() {
+                    const val = String($(this).val());
+                    if (val !== 'all' && val !== '') {
+                        vals.push(val);
                     }
                 });
-            } else {
-                $('#sub_category_ids').empty();
-                $('#sub_category_ids').append(
-                    '<option value="" disabled selected>Select Sub Category</option>');
+                return vals;
             }
-        });
 
+            function getOptionValueByText(text) {
+                let foundVal = null;
+                $subCatSelect.find('option').each(function() {
+                    if ($(this).text().trim() === text.trim()) {
+                        foundVal = String($(this).val());
+                    }
+                });
+                return foundVal;
+            }
+
+            function syncCheckboxes() {
+                const selectedVals = ($subCatSelect.val() || []).map(String).filter(v => v !== 'all');
+                const allRealValues = getAllRealValues();
+                const isAllSelected = allRealValues.length > 0 && selectedVals.length === allRealValues.length;
+
+                $('.select2-results__option').each(function() {
+                    const text = $(this).text().trim();
+                    const val = getOptionValueByText(text);
+
+                    if (val === 'all') {
+                        $(this).toggleClass('is-checked', isAllSelected);
+                        $(this).attr('aria-selected', isAllSelected ? 'true' : 'false');
+                    } else if (val !== null) {
+                        const isSelected = selectedVals.includes(val);
+                        $(this).toggleClass('is-checked', isSelected);
+                        $(this).attr('aria-selected', isSelected ? 'true' : 'false');
+                    }
+                });
+            }
+
+            $(document).on('mouseup', '.select2-results__option', function(e) {
+                const text = $(this).text().trim();
+                const val = getOptionValueByText(text);
+
+                if (val === 'all') {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const allValues = getAllRealValues();
+                    const currentVals = ($subCatSelect.val() || []).map(String).filter(v => v !== 'all');
+
+                    if (currentVals.length === allValues.length) {
+                        $subCatSelect.val([]).trigger('change');
+                    } else {
+                        $subCatSelect.val(allValues).trigger('change');
+                    }
+
+                    setTimeout(syncCheckboxes, 10);
+                }
+            });
+
+            $subCatSelect.on('change', function() {
+                const vals = ($subCatSelect.val() || []).map(String);
+                if (vals.includes('all')) {
+                    const cleaned = vals.filter(v => v !== 'all');
+                    $subCatSelect.val(cleaned).trigger('change.select2');
+                }
+                setTimeout(syncCheckboxes, 10);
+            });
+
+            $subCatSelect.on('select2:open select2:select select2:unselect', function() {
+                setTimeout(syncCheckboxes, 10);
+            });
+        }
     });
 </script>

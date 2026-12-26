@@ -134,6 +134,7 @@ class DemandOrderController extends Controller
         // 1. All vendors & products
         $vendors  = VendorList::all();
         $products = Product::all();
+        $subCategories = SubCategory::all();
 
         // 2. Map product names + size → IDs
         $nameSizeToId = $products->mapWithKeys(function ($product) {
@@ -221,21 +222,20 @@ class DemandOrderController extends Controller
             ];
         });
 
-        return view('demand_orders.step1', compact('vendors', 'products', 'predictions'));
+        return view('demand_orders.step1', compact('vendors', 'products', 'predictions', 'subCategories'));
     }
 
     public function step1()
     {
-
         // $vendors = VendorList::all();
         // $products = Product::all();
 
         // 1. All vendors & products
         $vendors  = VendorList::all();
         $products = Product::all();
-        $categories = Category::all();
+        $subCategories = SubCategory::all();
 
-        return view('demand_orders.step1', compact('vendors', 'products', 'categories'));
+        return view('demand_orders.step1', compact('vendors', 'products', 'subCategories'));
     }
 
     public function view($id)
@@ -272,20 +272,19 @@ class DemandOrderController extends Controller
             'shipping_date' => 'required|date',
             'avg_sales' => 'required',
             'vendor_id' => 'required',
-            'category_id' => 'nullable',
-            'subcategory_id' => 'nullable',
+            'subcategory_id' => 'nullable|array',
+            'subcategory_id.*' => 'nullable',
             'start_date'    => 'nullable|date',
             'end_date'      => 'nullable|date|after_or_equal:start_date',
         ]);
         $demand_date = $request->purchase_date;
+        $hasAll = empty($request->subcategory_id) || in_array('', (array)$request->subcategory_id) || in_array('all', (array)$request->subcategory_id);
+
         // 1. All vendors & products
         $vendors  = VendorList::all();
         $products = Product::query()
-            ->when(!empty($request->category_id), function ($query) use ($request) {
-                $query->where('category_id', $request->category_id);
-            })
-            ->when(!empty($request->subcategory_id), function ($query) use ($request) {
-                $query->where('subcategory_id', $request->subcategory_id);
+            ->when(!$hasAll, function ($query) use ($request) {
+                $query->whereIn('subcategory_id', (array)$request->subcategory_id);
             })
             ->where('is_deleted', 'no')
             ->get();
@@ -295,11 +294,8 @@ class DemandOrderController extends Controller
         })->toArray();
         $lowStock = getProductStockQuery()
             ->whereColumn('inventories.quantity', '<', 'products.reorder_level')
-            ->when($request->filled('category_id'), function ($query) use ($request) {
-                return $query->where('products.category_id', $request->category_id);
-            })
-            ->when($request->filled('subcategory_id'), function ($query) use ($request) {
-                return $query->where('products.subcategory_id', $request->subcategory_id);
+            ->when(!$hasAll, function ($query) use ($request) {
+                return $query->whereIn('products.subcategory_id', (array)$request->subcategory_id);
             })
             ->get();
 
@@ -331,8 +327,10 @@ class DemandOrderController extends Controller
         $weeklySales  = [];
         $monthlySales = [];
 
-        $categories = Category::find($request->category_id);
-        $subCategory = SubCategory::find($request->subcategory_id);
+        $subCategoryNames = [];
+        if (!$hasAll && !empty($request->subcategory_id)) {
+            $subCategoryNames = SubCategory::whereIn('id', (array)$request->subcategory_id)->pluck('name')->toArray();
+        }
 
         foreach ($invoices as $inv) {
             $items = json_decode($inv->items, true);
@@ -341,16 +339,9 @@ class DemandOrderController extends Controller
                 foreach ($items as $item) {
                     $match = true;
 
-                    // Check category match if filter is applied
-                    if (!empty($request->category_id)) {
-                        if (!isset($item['category']) || $item['category'] != $categories->name) {
-                            $match = false;
-                        }
-                    }
-
                     // Check subcategory match if filter is applied
-                    if (!empty($request->subcategory_id)) {
-                        if (!isset($item['subcategory']) || $item['subcategory'] != $subCategory->name) {
+                    if (!empty($subCategoryNames)) {
+                        if (!isset($item['subcategory']) || !in_array($item['subcategory'], $subCategoryNames)) {
                             $match = false;
                         }
                     }
@@ -375,11 +366,8 @@ class DemandOrderController extends Controller
         $pending = DemandOrderProduct::query()
             ->where('delivery_status', 'partially')
             ->join('products', 'demand_order_products.product_id', '=', 'products.id')
-            ->when(!empty($request->category_id), function ($query) use ($request) {
-                $query->where('products.category_id', $request->category_id);
-            })
-            ->when(!empty($request->subcategory_id), function ($query) use ($request) {
-                $query->where('products.subcategory_id', $request->subcategory_id);
+            ->when(!$hasAll, function ($query) use ($request) {
+                $query->whereIn('products.subcategory_id', (array)$request->subcategory_id);
             })
             ->select('demand_order_products.product_id', DB::raw('SUM(quantity - delivery_quantity) as pending_qty'))
             ->groupBy('demand_order_products.product_id')
@@ -417,7 +405,22 @@ class DemandOrderController extends Controller
         session(['demand_orders.step1' => $validated]);
         // 7. Return to view
 
-        return view('demand_orders.step2', compact('vendors', 'products', 'predictions', 'demand_date'));
+        $avgLabels = [
+            '7'  => 'Last week (7 Days)',
+            '14' => 'Last 2 week (14 Days)',
+            '21' => 'Last 3 week (21 Days)',
+            '30' => 'Last 1 Month (30 Days)',
+            '0'  => 'Free Selection',
+        ];
+
+        $avgSaleLabel = $avgLabels[(string)$request->avg_sales] ?? ($selectedAvg . ' Days');
+        if ((string)$request->avg_sales === '0' && !empty($request->start_date) && !empty($request->end_date)) {
+            $avgSaleLabel = $request->start_date . ' to ' . $request->end_date . ' (' . $selectedAvg . ' Days)';
+        }
+
+        session(['demand_orders.step1' => $validated]);
+
+        return view('demand_orders.step2', compact('vendors', 'products', 'predictions', 'demand_date', 'avgSaleLabel'));
         // Store data in session
 
         //return redirect()->route('demand-order.step2');
@@ -538,15 +541,13 @@ class DemandOrderController extends Controller
         $step2Data = session('demand_orders.step1');
         // $vendors = VendorList::all();
         // $products = Product::all();
+        $hasAll = empty($step2Data['subcategory_id']) || in_array('', (array)$step2Data['subcategory_id']) || in_array('all', (array)$step2Data['subcategory_id']);
 
         // 1. All vendors & products
         $vendors  = VendorList::all();
         $products = Product::query()
-            ->when(!empty($step2Data['category_id']), function ($query) use ($step2Data) {
-                $query->where('category_id', $step2Data['category_id']);
-            })
-            ->when(!empty($step2Data['subcategory_id']), function ($query) use ($step2Data) {
-                $query->where('subcategory_id', $step2Data['subcategory_id']);
+            ->when(!$hasAll, function ($query) use ($step2Data) {
+                $query->whereIn('subcategory_id', (array)$step2Data['subcategory_id']);
             })
             ->get();
 
@@ -558,11 +559,8 @@ class DemandOrderController extends Controller
         // 3. Find only truly low-stock items, and join categories + sub_categories
         $lowStock = getProductStockQuery()
             ->whereColumn('inventories.quantity', '<', 'products.reorder_level')
-            ->when(!empty($step2Data['category_id']), function ($query) use ($step2Data) {
-                $query->where('products.category_id', $step2Data['category_id']);
-            })
-            ->when(!empty($step2Data['subcategory_id']), function ($query) use ($step2Data) {
-                $query->where('products.subcategory_id', $step2Data['subcategory_id']);
+            ->when(!$hasAll, function ($query) use ($step2Data) {
+                $query->whereIn('products.subcategory_id', (array)$step2Data['subcategory_id']);
             })
             ->get();
 
@@ -590,8 +588,10 @@ class DemandOrderController extends Controller
         $weeklySales  = [];
         $monthlySales = [];
 
-        $categories = Category::find($step2Data['category_id'] ?? "");
-        $subCategory = SubCategory::find($step2Data['subcategory_id'] ?? "");
+        $subCategoryNames = [];
+        if (!$hasAll && !empty($step2Data['subcategory_id'])) {
+            $subCategoryNames = SubCategory::whereIn('id', (array)$step2Data['subcategory_id'])->pluck('name')->toArray();
+        }
 
         foreach ($invoices as $inv) {
             $items = json_decode($inv->items, true);
@@ -600,16 +600,9 @@ class DemandOrderController extends Controller
                 foreach ($items as $item) {
                     $match = true;
 
-                    // Check category match if filter is applied
-                    if (!empty($step2Data['category_id'])) {
-                        if (!isset($item['category']) || $item['category'] != $categories->name) {
-                            $match = false;
-                        }
-                    }
-
                     // Check subcategory match if filter is applied
-                    if (!empty($step2Data['subcategory_id'])) {
-                        if (!isset($item['subcategory']) || $item['subcategory'] != $subCategory->name) {
+                    if (!empty($subCategoryNames)) {
+                        if (!isset($item['subcategory']) || !in_array($item['subcategory'], $subCategoryNames)) {
                             $match = false;
                         }
                     }
@@ -633,11 +626,8 @@ class DemandOrderController extends Controller
         $pending = DemandOrderProduct::query()
             ->where('delivery_status', 'partially')
             ->join('products', 'demand_order_products.product_id', '=', 'products.id')
-            ->when(!empty($step2Data['category_id']), function ($query) use ($step2Data) {
-                $query->where('products.category_id', $step2Data['category_id']);
-            })
-            ->when(!empty($step2Data['subcategory_id']), function ($query) use ($step2Data) {
-                $query->where('products.subcategory_id', $step2Data['subcategory_id']);
+            ->when(!$hasAll, function ($query) use ($step2Data) {
+                $query->whereIn('products.subcategory_id', (array)$step2Data['subcategory_id']);
             })
             ->select('demand_order_products.product_id', DB::raw('SUM(quantity - delivery_quantity) as pending_qty'))
             ->groupBy('demand_order_products.product_id')
@@ -672,7 +662,20 @@ class DemandOrderController extends Controller
             ];
         });
 
-        return view('demand_orders.step2', compact('vendors', 'products', 'predictions'));
+        $avgLabels = [
+            '7'  => 'Last week (7 Days)',
+            '14' => 'Last 2 week (14 Days)',
+            '21' => 'Last 3 week (21 Days)',
+            '30' => 'Last 1 Month (30 Days)',
+            '0'  => 'Free Selection',
+        ];
+
+        $avgSaleLabel = $avgLabels[(string)($step2Data['avg_sales'] ?? '')] ?? ($selectedAvg . ' Days');
+        if ((string)($step2Data['avg_sales'] ?? '') === '0' && !empty($step2Data['start_date']) && !empty($step2Data['end_date'])) {
+            $avgSaleLabel = $step2Data['start_date'] . ' to ' . $step2Data['end_date'] . ' (' . $selectedAvg . ' Days)';
+        }
+
+        return view('demand_orders.step2', compact('vendors', 'products', 'predictions', 'avgSaleLabel'));
     }
 
     public function store(Request $request)
