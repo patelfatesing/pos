@@ -82,20 +82,25 @@
                     <div class="modal-body">
                         <div class="mb-3">
                             <label for="new_password" class="form-label">New Password</label>
-                            <input type="password" class="form-control" id="new_password" name="new_password" required>
-                            <span class="position-absolute" style="top: 65px; right: 25px; cursor: pointer;"
-                                onclick="togglePasswordVisibility()">
-                                <i id="togglePasswordIcon" class="fa fa-eye"></i>
-                            </span>
+                            <div class="position-relative">
+                                <input type="password" class="form-control pr-5" id="new_password" name="new_password" required>
+                                <span class="position-absolute" 
+                                    style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer; z-index: 10;"
+                                    onclick="togglePasswordVisibility()">
+                                    <i id="togglePasswordIcon" class="fa fa-eye"></i>
+                                </span>
+                            </div>
                         </div>
                         <div class="mb-3">
                             <label for="new_password_confirmation" class="form-label">Confirm Password</label>
-                            <input type="password" class="form-control" id="new_password_confirmation"
-                                name="new_password_confirmation" required>
-                            <span class="position-absolute" style="top: 165px; right: 25px; cursor: pointer;"
-                                onclick="togglePasswordVisibilityNew()">
-                                <i id="togglePasswordIconnew" class="fa fa-eye"></i>
-                            </span>
+                            <div class="position-relative">
+                                <input type="password" class="form-control pr-5" id="new_password_confirmation" name="new_password_confirmation" required>
+                                <span class="position-absolute" 
+                                    style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer; z-index: 10;"
+                                    onclick="togglePasswordVisibilityNew()">
+                                    <i id="togglePasswordIconnew" class="fa fa-eye"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">

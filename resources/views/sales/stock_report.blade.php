@@ -14,6 +14,11 @@
             width: 100% !important;
             table-layout: auto;
         }
+        #stock-table th:nth-child(3),
+        #stock-table td:nth-child(3) {
+            min-width: 0px;
+            white-space: normal;
+        }
     </style>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -78,7 +83,7 @@
                             <tr class="ligth ligth-data">
                                 <th>Sr.<br>No.</th>
                                 <th>Branch</th>
-                                <th style="width: 25%;">Product</th>
+                                <th style="width: 40%;">Product</th>
                                 <th>Barcode</th>
                                 <th>Category</th>
                                 <th>MRP</th>
@@ -179,7 +184,8 @@
                             render: (d, t, r, m) => m.row + 1
                         },
                         {
-                            data: 'branch_name'
+                            data: 'branch_name',
+                            orderable: false
                         },
                         {
                             data: 'product_name'
@@ -194,7 +200,8 @@
                         {
                             data: 'mrp',
                             render: moneyRenderer(),
-                            className: 'text-end'
+                            className: 'text-end',
+                            orderable: false
                         },
                         {
                             data: 'selling_price',
@@ -265,22 +272,21 @@
                                     // remove default title
                                     doc.content.splice(0, 1);
 
-                                    doc.pageMargins = [20, 60, 20, 30];
+                                    doc.pageMargins = [20, 20, 20, 30];
                                     doc.defaultStyle.fontSize = 8;
-
                                     // ✅ Correct width count (11 columns)
                                     doc.content[0].table.widths = [
                                         25, // Sr
-                                        70, // Branch
-                                        150, // Product (larger)
-                                        90, // Barcode
-                                        70, // Category
-                                        50, // MRP
-                                        60, // Sale Price
-                                        60, // Cost
-                                        35, // Qty
-                                        35, // Sold
-                                        70 // Total Value
+                                        60, // Branch
+                                        250, // Product (larger)
+                                        80, // Barcode
+                                        50, // Category
+                                        30, // MRP
+                                        50, // Sale Price
+                                        50, // Cost
+                                        30, // Qty
+                                        30, // Sold
+                                        50 // Total Value
                                     ];
 
                                     // header style
@@ -369,41 +375,61 @@
                                         }
                                     ]);
 
-                                    // header section
-                                    doc.content.unshift({
-                                        margin: [0, 0, 0, 12],
-                                        columns: [{
-                                                width: '33%',
-                                                columns: [{
-                                                        image: pdfLogo,
-                                                        width: 30
-                                                    },
-                                                    {
-                                                        text: 'LiquorHub',
-                                                        fontSize: 11,
-                                                        bold: true,
-                                                        margin: [5, 8, 0, 0]
-                                                    }
+                                    // Selected Branch Name & Formatted Date (Same as File 2 header)
+                                    var selectedBranch = $('#store_id option:selected').text().trim();
+                                    if (!selectedBranch) {
+                                        selectedBranch = 'All Branches';
+                                    }
+                                    var generatedOn = moment().format('DD-MM-YYYY HH:mm:ss');
+
+                                    // header section (File 2 design)
+                                    doc.content.unshift(
+                                        {
+                                            text: 'Generated On ' + generatedOn,
+                                            alignment: 'right',
+                                            fontSize: 9,
+                                            color: '#333333',
+                                            margin: [0, 0, 0, 4]
+                                        },
+                                        {
+                                            text: 'LIQUOR HUB',
+                                            alignment: 'center',
+                                            fontSize: 18,
+                                            bold: true,
+                                            characterSpacing: 0.5,
+                                            color: '#222222',
+                                            margin: [0, 0, 0, 2]
+                                        },
+                                        {
+                                            text: selectedBranch,
+                                            alignment: 'center',
+                                            fontSize: 11,
+                                            bold: true,
+                                            decoration: 'underline',
+                                            color: '#222222',
+                                            margin: [0, 0, 0, 8]
+                                        },
+                                        {
+                                            table: {
+                                                widths: ['100%'],
+                                                body: [
+                                                    [
+                                                        {
+                                                            text: 'Stock Summary Report',
+                                                            alignment: 'center',
+                                                            fontSize: 11,
+                                                            bold: true,
+                                                            color: '#222222',
+                                                            fillColor: '#bfbfbf',
+                                                            margin: [0, 3, 0, 3]
+                                                        }
+                                                    ]
                                                 ]
                                             },
-                                            {
-                                                width: '34%',
-                                                text: 'Stock Summary',
-                                                alignment: 'center',
-                                                fontSize: 16,
-                                                bold: true,
-                                                margin: [0, 8, 0, 0]
-                                            },
-                                            {
-                                                width: '33%',
-                                                text: 'Generated: ' + new Date()
-                                                    .toLocaleString(),
-                                                alignment: 'right',
-                                                fontSize: 9,
-                                                margin: [0, 8, 0, 0]
-                                            }
-                                        ]
-                                    });
+                                            layout: 'noBorders',
+                                            margin: [0, 0, 0, 10]
+                                        }
+                                    );
 
                                 }
                             }

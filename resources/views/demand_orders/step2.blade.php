@@ -69,6 +69,9 @@
                                                     
                                                 </table>
                                             </div>
+                                            @php
+                                                $averageSaleLabel = \Illuminate\Support\Str::between($avgSaleLabel, '(', ')');
+                                            @endphp
                                             
                                             <div class="row">
                                                 <table class="table table-bordered">
@@ -90,8 +93,7 @@
                                                                 Stock</th>
                                                             <th class="text-right text-sm font-medium text-gray-700">Low
                                                                 Level Stock</th>
-                                                            <th class="text-right text-sm font-medium text-gray-700">Weekly
-                                                                Sales</th>
+                                                            <th class="text-right text-sm font-medium text-gray-700">{{ 'Last '.$averageSaleLabel ?? '' }}</th>
                                                             <th class="text-right text-sm font-medium text-gray-700">Avg
                                                                 Daily</th>
                                                             <th class="text-right text-sm font-medium text-gray-700">

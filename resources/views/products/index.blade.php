@@ -33,13 +33,13 @@
         <div class="container-fluid">
             <!-- Modern LiquorHub Page Header -->
             <section class="lh-page">
-                <div class="lh-crumb"><a href="{{ route('inventories.list') }}">Inventory</a> &nbsp;/&nbsp; Products</div>
+                <!-- <div class="lh-crumb"><a href="{{ route('inventories.list') }}">Inventory</a> &nbsp;/&nbsp; Products</div> -->
                 <div class="lh-page-row">
                     <h1>Products <span id="lhProductCount">{{ count($data ?? []) }} items</span></h1>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="lh-btn" onclick="window.location.reload();" title="Refresh">
+                        <!-- <button type="button" class="lh-btn" onclick="window.location.reload();" title="Refresh">
                             <i class="bi bi-arrow-clockwise"></i>
-                        </button>
+                        </button> -->
                         @if (auth()->user()->role_id == 1 || canCreate(auth()->user()->role_id, 'product-import'))
                             <a href="{{ route('products.import') }}" class="lh-btn">
                                 <i class="bi bi-upload"></i> Import

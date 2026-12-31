@@ -80,7 +80,7 @@
                                         @if ($demandOrderProducts->count() > 0)
                                             <tfoot>
                                                 <tr class="font-weight-bold table-light">
-                                                    <td colspan="2" class="text-right">Total</td>
+                                                    <td colspan="2" style="text-align: right !important;">Total</td>
                                                     <td>{{ $totalQty }}</td>
                                                     <td colspan="2"></td>
                                                     <td>{{ number_format($totalCost, 2) }}</td>

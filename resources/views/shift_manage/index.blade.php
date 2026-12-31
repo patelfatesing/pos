@@ -196,31 +196,6 @@
 
     <script>
         var pdfLogo = "";
-        let headerLeft;
-
-        if (pdfLogo) {
-            headerLeft = {
-                width: '33%',
-                columns: [{
-                        image: pdfLogo,
-                        width: 30
-                    },
-                    {
-                        text: 'LiquorHub',
-                        fontSize: 11,
-                        bold: true,
-                        margin: [5, 8, 0, 0]
-                    }
-                ]
-            };
-        } else {
-            headerLeft = {
-                width: '33%',
-                text: 'LiquorHub',
-                fontSize: 11,
-                bold: true
-            };
-        }
 
         document.addEventListener('DOMContentLoaded', function() {
             const today = new Date();
@@ -410,32 +385,73 @@
                                 // REMOVE default title
                                 doc.content.splice(0, 1);
 
+                                doc.pageMargins = [20, 20, 20, 30];
                                 doc.styles.tableHeader.alignment = 'center';
-
-                                // HEADER
-                                doc.content.unshift({
-                                    margin: [0, 0, 0, 12],
-                                    columns: [
-                                        headerLeft,
-                                        {
-                                            width: '34%',
-                                            text: 'Shift Manage',
-                                            alignment: 'center',
-                                            fontSize: 16,
-                                            bold: true
-                                        },
-                                        {
-                                            width: '33%',
-                                            text: 'Generated: ' + new Date()
-                                                .toLocaleString(),
-                                            alignment: 'right',
-                                            fontSize: 9
-                                        }
-                                    ]
-                                });
-
                                 doc.styles.tableHeader.fontSize = 10;
                                 doc.defaultStyle.fontSize = 9;
+
+                                // Selected Branch Name & Formatted Date (Same as File 2 header)
+                                var selectedBranch = $('#branch_id option:selected').text().trim();
+                                if (!selectedBranch) {
+                                    selectedBranch = 'All Branches';
+                                }
+
+                                var now = new Date();
+                                var generatedOn = String(now.getDate()).padStart(2, '0') + '-' +
+                                    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                                    now.getFullYear() + ' ' +
+                                    String(now.getHours()).padStart(2, '0') + ':' +
+                                    String(now.getMinutes()).padStart(2, '0') + ':' +
+                                    String(now.getSeconds()).padStart(2, '0');
+
+                                // HEADER (File 2 design)
+                                doc.content.unshift(
+                                    {
+                                        text: 'Generated On ' + generatedOn,
+                                        alignment: 'right',
+                                        fontSize: 9,
+                                        color: '#333333',
+                                        margin: [0, 0, 0, 4]
+                                    },
+                                    {
+                                        text: 'LIQUOR HUB',
+                                        alignment: 'center',
+                                        fontSize: 18,
+                                        bold: true,
+                                        characterSpacing: 0.5,
+                                        color: '#222222',
+                                        margin: [0, 0, 0, 2]
+                                    },
+                                    {
+                                        text: selectedBranch,
+                                        alignment: 'center',
+                                        fontSize: 11,
+                                        bold: true,
+                                        decoration: 'underline',
+                                        color: '#222222',
+                                        margin: [0, 0, 0, 8]
+                                    },
+                                    {
+                                        table: {
+                                            widths: ['100%'],
+                                            body: [
+                                                [
+                                                    {
+                                                        text: 'Shift Manage Report',
+                                                        alignment: 'center',
+                                                        fontSize: 11,
+                                                        bold: true,
+                                                        color: '#222222',
+                                                        fillColor: '#bfbfbf',
+                                                        margin: [0, 3, 0, 3]
+                                                    }
+                                                ]
+                                            ]
+                                        },
+                                        layout: 'noBorders',
+                                        margin: [0, 0, 0, 10]
+                                    }
+                                );
                             }
                         }
                     ]

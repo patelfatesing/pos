@@ -17,6 +17,9 @@
     .select2-dropdown { z-index: 99999 !important; background-color: #fff !important; }
     .select2-results, .select2-results__options, .select2-search--dropdown { background-color: #fff !important; }
     .select2-results__option { font-size: 13px !important; padding: 1px 8px !important; white-space: nowrap; }
+    #product_table tbody input.form-control {
+        text-align: center !important;
+    }
 </style>
 
     <!-- Wrapper Start -->

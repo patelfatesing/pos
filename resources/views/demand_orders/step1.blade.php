@@ -211,7 +211,7 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-md-6">
+                                                <div class="col-md-4">
                                                     <label for="vendor_id">Vendor Name</label>
                                                     <select name="vendor_id" id="vendor_id" class="form-control">
                                                         <option value="">-- Select Party --</option>
@@ -226,27 +226,6 @@
                                                     @error('vendor_id')
                                                         <span class="text-danger">{{ $message }}</span>
                                                     @enderror
-                                                </div>
-
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label>Categories</label>
-                                                        <select id="sub_category_ids" name="subcategory_id[]"
-                                                            class="form-control" multiple>
-                                                            <option value="all" {{ collect(old('subcategory_id', session('demand_orders.step1.subcategory_id', [])))->contains('all') ? 'selected' : '' }}>
-                                                                All Categories
-                                                            </option>
-                                                            @foreach ($subCategories as $subCategory)
-                                                                <option value="{{ $subCategory->id }}"
-                                                                    {{ collect(old('subcategory_id', session('demand_orders.step1.subcategory_id', [])))->contains($subCategory->id) ? 'selected' : '' }}>
-                                                                    {{ $subCategory->name }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                        @error('subcategory_id')
-                                                            <span class="text-danger">{{ $message }}</span>
-                                                        @enderror
-                                                    </div>
                                                 </div>
 
                                                 @php
@@ -277,16 +256,36 @@
 
                                                 <div class="col-md-4">
                                                     <div class="form-group">
+                                                        <label>Categories</label>
+                                                        <select id="sub_category_ids" name="subcategory_id[]"
+                                                            class="form-control" multiple>
+                                                            <option value="all" {{ collect(old('subcategory_id', session('demand_orders.step1.subcategory_id', [])))->contains('all') ? 'selected' : '' }}>
+                                                                All Categories
+                                                            </option>
+                                                            @foreach ($subCategories as $subCategory)
+                                                                <option value="{{ $subCategory->id }}"
+                                                                    {{ collect(old('subcategory_id', session('demand_orders.step1.subcategory_id', [])))->contains($subCategory->id) ? 'selected' : '' }}>
+                                                                    {{ $subCategory->name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('subcategory_id')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
                                                         <label for="avg_sales">Average Sale</label>
                                                         <select name="avg_sales" id="avg_sales" class="form-control">
                                                             <option value="">-- Select Average Sale --</option>
-                                                            <option value="7" {{ old('avg_sales') == 7 ? 'selected' : '' }}>Last week</option>
-                                                            <option value="14" {{ old('avg_sales') == 14 ? 'selected' : '' }}>Last 2 week</option>
-                                                            <option value="21" {{ old('avg_sales') == 21 ? 'selected' : '' }}>Last 3 week</option>
-                                                            <option value="30" {{ old('avg_sales') == 30 ? 'selected' : '' }}>Last 1 Month</option>
-                                                            <option value="0" {{ old('avg_sales') == 0 ? 'selected' : '' }}>Free Selection</option>
+                                                            <option value="7" {{ old('avg_sales') === '7' ? 'selected' : '' }}>Last week</option>
+                                                            <option value="14" {{ old('avg_sales') === '14' ? 'selected' : '' }}>Last 2 week</option>
+                                                            <option value="21" {{ old('avg_sales') === '21' ? 'selected' : '' }}>Last 3 week</option>
+                                                            <option value="30" {{ old('avg_sales') === '30' ? 'selected' : '' }}>Last 1 Month</option>
+                                                            <option value="0" {{ old('avg_sales') === '0' ? 'selected' : '' }}>Free Selection</option>
                                                             {{-- This will trigger date inputs --}}
-
                                                         </select>
 
                                                         @error('avg_sales')

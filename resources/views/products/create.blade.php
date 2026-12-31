@@ -23,7 +23,7 @@
                                 @csrf
                                 <div class="row">
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Name *</label>
                                             <input type="text" name="name" class="form-control"
@@ -35,7 +35,7 @@
                                         </div>
                                     </div>
 
-                                    {{-- <div class="col-md-4">
+                                    {{-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Brand *</label>
                                             <input type="text" name="brand" class="form-control"
@@ -47,7 +47,7 @@
                                         </div>
                                     </div> --}}
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Category *</label>
                                             <select name="category_id" id="category_id"
@@ -66,7 +66,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Sub Category *</label>
                                             <select id="sub_category_ids" name="subcategory_id" class="form-control"
@@ -83,7 +83,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Pack Size *</label>
                                             <select id="pack_size" name="size" class="form-control"
@@ -103,7 +103,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Low Level Stock</label>
                                             <input type="number" name="reorder_level"
@@ -115,7 +115,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Image</label>
                                             <input type="file" name="image" class="form-control image-file"
@@ -125,7 +125,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Cost Price *</label>
                                             <input type="number" step="0.01" name="cost_price" class="form-control"
@@ -136,7 +136,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Sell Price *</label>
                                             <input type="number" step="0.01" name="sell_price" class="form-control"
@@ -146,7 +146,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <!-- Discount Price -->
                                         <div class="form-group">
                                             <label for="discount_price">Discount Price</label>
@@ -157,7 +157,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Barcode</label>
                                             <input type="text" name="barcode" id="barcode" class="form-control"
@@ -168,7 +168,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Batch No</label>
                                             <input type="text" name="batch_no" id="batch_no"
@@ -179,7 +179,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <!-- Discount Price -->
                                         <div class="form-group">
                                             <label for="mrp">MRP</label>
@@ -190,7 +190,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    {{-- <div class="col-md-4">
+                                    {{-- <div class="col-md-3">
                                         <!-- Expiry Date -->
                                         <div class="form-group">
                                             <label for="expiry_date">Exp Date</label>

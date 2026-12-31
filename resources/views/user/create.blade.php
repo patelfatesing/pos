@@ -19,7 +19,7 @@
                     <div class="card">
 
                         <div class="card-body">
-                            <form action="{{ route('users.store') }}" method="POST" data-toggle="validator">
+                            <form action="{{ route('users.store') }}" method="POST" data-toggle="validator" autocomplete="off">
                                 @csrf
                                 <div class="row">
                                     <div class="col-lg-4">
@@ -46,7 +46,7 @@
                                         <div class="floating-label form-group">
                                             <label>Username</label>
                                             <input class="floating-input form-control" value="{{ old('username') }}"
-                                                name="username" type="text" placeholder=" ">
+                                                name="username" type="text" placeholder=" " autocomplete="off">
                                             @error('username')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
@@ -68,28 +68,28 @@
                                         <div class="floating-label form-group">
                                             <label>{{ __('messages.password') }}</label>
                                             <input id="password" class="floating-input form-control pr-5" name="password"
-                                                type="password" placeholder=" " :value="old('password')">
+                                                type="password" placeholder=" " autocomplete="new-password">
                                             <!-- Eye icon -->
                                             <span class="position-absolute" style="top: 50px; right: 15px; cursor: pointer;"
                                                 onclick="togglePasswordVisibility()">
                                                 <i id="togglePasswordIcon" class="fa fa-eye"></i>
                                             </span>
-
                                             @error('password')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
                                         </div>
                                     </div>
+
+                                    <!-- Confirm Password -->
                                     <div class="col-lg-4">
                                         <div class="floating-label form-group">
                                             <label>{{ __('messages.confirm_password') }}</label>
                                             <input id="passwordnew" class="floating-input form-control pr-5"
-                                                name="password_confirmation" type="password" placeholder=" "
-                                                :value="old('confirm_password')">
+                                                name="password_confirmation" type="password" placeholder=" " autocomplete="new-password">
                                             <!-- Eye icon -->
                                             <span class="position-absolute" style="top: 50px; right: 15px; cursor: pointer;"
                                                 onclick="togglePasswordVisibilityNew()">
-                                                <i id="togglePasswordIcon" class="fa fa-eye"></i>
+                                                <i id="togglePasswordIconnew" class="fa fa-eye"></i>
                                             </span>
                                             @error('confirm_password')
                                                 <span class="text-danger">{{ $message }}</span>
